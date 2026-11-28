@@ -655,6 +655,46 @@ h2{font-weight:600;letter-spacing:0}
   .phone{width:100%;height:100svh;border-radius:0;padding:0;box-shadow:none}
   .screen{border-radius:0}
 }
+/* ================= ONE APP: shared shell + native-style page stack ================= */
+.status{background:#fff!important;color:#1c1a22!important;position:relative;z-index:6}
+.status .badge{background:#f1edf3;color:#6b6874}
+.stack{flex:1;min-height:0;position:relative;overflow:hidden}
+.host{position:absolute!important;inset:0;z-index:1;background:var(--screen);transition:transform .36s cubic-bezier(.3,.8,.2,1),filter .36s}
+.host.under{transform:translateX(-26%);filter:brightness(.94);pointer-events:none}
+.mini{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;background:var(--screen);transform:translateX(100%);visibility:hidden;box-shadow:-12px 0 30px -18px rgba(40,10,40,.45);transition:transform .36s cubic-bezier(.3,.8,.2,1),visibility 0s .36s}
+.mini.on{transform:none;visibility:visible;transition:transform .36s cubic-bezier(.3,.8,.2,1)}
+.host.noanim,.mini.noanim{transition:none!important}
+#nav,.splash{display:none!important}
+/* app bar: same white bar as MyDialog, back + title, no mini-program capsule */
+.mp-bar{background:#fff!important;color:#1c1a22!important;height:52px;padding:0 12px 0 4px;box-shadow:0 1px 0 #ece9f0}
+.mp-back{color:#7a1268!important;width:44px;height:44px;border-radius:50%}
+.mp-back:active{background:#f4eef4}
+.mp-bar b{font-size:17px;font-weight:700}
+.mp-cap{display:none!important}
+.views{flex:1;min-height:0}
+/* pages slide like a native navigation stack */
+.views .view{opacity:1;transform:translateX(100%);visibility:hidden;background:var(--screen);transition:none;will-change:transform}
+.views .view.active{transform:none;visibility:visible;z-index:2;transition:transform .34s cubic-bezier(.3,.8,.2,1)}
+.views .view.behind{transform:translateX(-26%);visibility:visible;z-index:1;transition:transform .34s cubic-bezier(.3,.8,.2,1)}
+.views .view.leaving{transform:translateX(100%);visibility:visible;z-index:3;box-shadow:-12px 0 30px -18px rgba(40,10,40,.45);transition:transform .34s cubic-bezier(.3,.8,.2,1)}
+.views .view.active:not(:first-child){box-shadow:-12px 0 30px -18px rgba(40,10,40,.45)}
+.views .view.noanim{transition:none!important}
+/* one tab bar for the whole app, labels on one baseline */
+.h-nav{position:relative;z-index:6}
+.h-nav button{justify-content:flex-end;gap:5px;padding-top:6px}
+.h-nav button>svg,.h-nav .qr{width:28px;height:28px}
+.h-nav button>svg{padding:2px}
+.h-nav button:active{transform:scale(.94)}
+/* shortcuts on the 5G Boosters home: same tile language as MyDialog */
+.qlinks{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px -6px 6px}
+.qlinks button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--ink);line-height:1.2;text-align:center}
+.qlinks span{width:52px;height:52px;border-radius:15px;background:#fff;display:grid;place-items:center;color:#d3155f;box-shadow:0 1px 2px rgba(40,20,60,.06);transition:transform .15s}
+.qlinks svg{width:24px;height:24px}
+.qlinks button:active span{transform:scale(.92)}
+/* gentle press feedback everywhere */
+.card,.btn,.bt,.opt,.h-ban{transition:transform .15s}
+.btn:active,.bt:active,.opt:active,.h-ban:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.views .view,.host,.mini{transition:none!important}}
 </style>
 </head>
 <body>
@@ -682,7 +722,6 @@ h2{font-weight:600;letter-spacing:0}
 
   <div class="phone"><div class="screen">
     <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">4G</span>▮▮▮▯ 82%</span></div>
-    <div class="mp-bar"><button class="mp-back" id="mpBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpTitle">5G Boosters</b><div class="mp-cap"><button id="mpMore" aria-label="More">•••</button><i></i><button id="mpClose" aria-label="Close mini program"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button></div></div>
     <div class="toast" id="toast"></div>
     <div class="earnfx" id="earnfx" hidden>
       <div class="ef-chip" id="efChip"><span class="coin"></span><span id="efBal">2,400</span></div>
@@ -696,9 +735,11 @@ h2{font-weight:600;letter-spacing:0}
       <div class="ef-coins" id="efCoins"></div>
     </div>
     <div class="celebrate" id="celebrate" hidden><div class="confetti" id="confetti"></div><div class="cel-emoji" id="celEmoji">🏏</div><div class="cel-title" id="celTitle"></div><div class="cel-sub" id="celSub"></div><button class="btn" id="celOk">Brilliant</button></div>
+    <div class="splash" id="splash" hidden><span class="coin sp-coin"></span><div class="sp-name">5G BOOSTERS</div><div class="sp-line">Earn it.<br>Boost it.<br>Share it.</div><div class="sp-sub">Earn it · Spend it · Share it · Save it</div><div class="sp-tap">Tap to start</div></div>
+    <div class="sheet" id="sheet" hidden><div class="sh-bg" id="shBg"></div><div class="sh-p" role="dialog" aria-modal="true"><div class="sh-grab"></div><div id="shBody"></div><div class="sh-acts" id="shActs"></div></div></div>
+    <div class="stack" id="stack">
     <!-- MyDialog host home: the 5G Boosters mini program opens from the "5G Boosters" tile -->
     <div class="host" id="host">
-      <div class="h-status"><span>9:41</span><span>▮▮▮▯ 82%</span></div>
       <div class="h-top">
         <div class="h-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
         <div class="h-acc"><b>Personal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></b><small>Connected</small></div>
@@ -725,20 +766,13 @@ h2{font-weight:600;letter-spacing:0}
         </div>
         <div class="h-bal">
           <div class="h-tabs" id="hTabs"><button class="on" data-t="money">MONEY</button><button data-t="data">DATA</button><button data-t="voice">VOICE</button><button data-t="sms">SMS</button></div>
-          <div class="h-card"><span id="hcL">Prepaid Balance</span><b id="hcV">Rs. 113.88</b><small id="hcS">Valid till 23 Dec 2026</small><button class="h-dia" data-hx="DIA" aria-label="Ask DIA"><i></i><i></i></button></div>
+          <div class="h-card"><span id="hcL">Prepaid Balance</span><b id="hcV">Rs. 113.88</b><small id="hcS">Valid till 23 Dec 2026</small><button class="h-dia" data-open="dia" aria-label="Ask DIA"><i></i><i></i></button></div>
         </div>
       </div>
       <div class="h-toast" id="hToast"></div>
-      <nav class="h-nav">
-        <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button>
-        <button data-hx="Scan QR"><span class="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Scan QR</button>
-        <button data-hx="My Offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/></svg>My Offers</button>
-        <button data-hx="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>Support</button>
-        <button data-hx="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
-      </nav>
     </div>
-    <div class="splash" id="splash" hidden><span class="coin sp-coin"></span><div class="sp-name">5G BOOSTERS</div><div class="sp-line">Earn it.<br>Boost it.<br>Share it.</div><div class="sp-sub">Earn it · Spend it · Share it · Save it</div><div class="sp-tap">Tap to start</div></div>
-    <div class="sheet" id="sheet" hidden><div class="sh-bg" id="shBg"></div><div class="sh-p" role="dialog" aria-modal="true"><div class="sh-grab"></div><div id="shBody"></div><div class="sh-acts" id="shActs"></div></div></div>
+    <div class="mini" id="mini">
+    <div class="mp-bar"><button class="mp-back" id="mpBack" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><b id="mpTitle">5G Boosters</b><div class="mp-cap"><button id="mpMore" aria-label="More">•••</button><i></i><button id="mpClose" aria-label="Close mini program"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></button></div></div>
     <div class="views">
 
       <!-- HOME -->
@@ -751,6 +785,13 @@ h2{font-weight:600;letter-spacing:0}
           </div>
         </div>
 
+        <div class="qlinks">
+          <button data-go="pay"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Pay &amp; earn</button>
+          <button data-go="boost"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>My boosters</button>
+          <button data-go="community"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></span>Community</button>
+          <button data-go="play"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M14 8h4M16 6v4"/></svg></span>Puzzles</button>
+          <button data-go="dia"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Ask DIA</button>
+        </div>
         <button class="gx" id="gx" data-wallet hidden></button>
 
         <!-- booster status + one activate button per booster -->
@@ -902,12 +943,21 @@ h2{font-weight:600;letter-spacing:0}
       </section>
     </div>
 
+    </div>
+    </div>
     <nav class="nav" id="nav">
       <button data-go="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="nHome">Home</span></button>
       <button data-go="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg><span data-i18n="nCommunity">Community</span></button>
       <button data-go="pay" class="pay" aria-label="Pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></button>
       <button data-go="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>DIA</button>
       <button data-go="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M14 8h4M16 6v4M14 15.5h.01M18 15.5h.01"/></svg><span data-i18n="nPlay">Play</span></button>
+    </nav>
+    <nav class="h-nav" id="hNav">
+        <button class="on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Home</button>
+        <button data-tab="scan"><span class="qr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Scan QR</button>
+        <button data-tab="offers" data-hx="My Offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/></svg>My Offers</button>
+        <button data-tab="support" data-hx="Support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>Support</button>
+        <button data-tab="menu" data-hx="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
   </div></div>
 </div>
@@ -923,10 +973,35 @@ h2{font-weight:600;letter-spacing:0}
   for(let i=0;i<121;i++){const r=Math.floor(i/11),c=i%11;const finder=(r<3&&c<3)||(r<3&&c>7)||(r>7&&c<3);const on=finder?!(r%2===1&&c%2===1&&false):((r*7+c*13+r*c)%3!==0);const el=document.createElement('i');if(!on)el.className='w';qr.appendChild(el)}
 
   // ---- navigation
-  function go(v){
-    document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='v-'+v));
+  // Page stack inside 5G Boosters: push slides in from the right, pop slides back out.
+  // mode: 'push' | 'pop' | 'reset' (no animation). Left out, it is worked out from the stack.
+  S.stack=['home'];
+  function go(v,mode){
+    const cur=S.view||'home';
+    if(!mode)mode=v===cur?'reset':(S.stack.includes(v)?'pop':'push');
+    if(mode==='push')S.stack.push(v);
+    else if(mode==='pop')S.stack=S.stack.slice(0,S.stack.indexOf(v)+1);
+    else S.stack=[v];
+    if(!S.stack.length)S.stack=[v];
+    const nv=$('#v-'+v),ov=$('#v-'+cur),D=340;
+    document.querySelectorAll('.views .view').forEach(x=>{if(x!==nv&&x!==ov)x.classList.remove('active','behind','leaving')});
+    if(!nv)return;
+    if(mode==='reset'||nv===ov||!ov){
+      document.querySelectorAll('.views .view').forEach(x=>{x.classList.remove('behind','leaving');x.classList.toggle('active',x===nv)});
+      nv.scrollTop=0;
+    }else if(mode==='push'){
+      nv.scrollTop=0;nv.classList.remove('behind','leaving');
+      ov.classList.remove('active');ov.classList.add('behind');
+      nv.classList.add('active');
+      setTimeout(()=>ov.classList.remove('behind'),D);
+    }else{ // pop: the page underneath slides back from the left, keeping its scroll position
+      nv.classList.add('noanim','behind');nv.offsetHeight;nv.classList.remove('noanim');
+      nv.classList.remove('behind');nv.classList.add('active');
+      ov.classList.remove('active');ov.classList.add('leaving');
+      setTimeout(()=>ov.classList.remove('leaving'),D);
+    }
     document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
-    const view=$('#v-'+v); if(view) view.scrollTop=0;
+    if(typeof syncTabs==='function')syncTabs();
     if(v==='dia' && !$('#chat').children.length) diaIntro();
     $('#mpTitle').textContent=TITLES[v]||'5G Boosters'; S.view=v;
     if(v==='home'&&typeof renderPz==='function')renderPz();
@@ -1420,28 +1495,39 @@ h2{font-weight:600;letter-spacing:0}
 
   // ---- reset (also clears today's puzzle progress so the demo can be re-run)
   $('#resetBtn').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('dp:')&&k!=='dp:lang').forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
-  // ---- MyDialog host bar
-  const host=$('#host');
-  function openMini(skipSplash){
-    host.classList.add('away');setTimeout(()=>{if(host.classList.contains('away'))host.hidden=true},450);
-    clearTimeout(spT);
-    if(skipSplash){sp.hidden=true;return}
-    sp.hidden=false;sp.classList.remove('out');
-    sp.querySelectorAll('*').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
-    spT=setTimeout(hideSplash,3200);
+  // ---- One app: MyDialog home is the root page; 5G Boosters is pushed on top of it
+  const host=$('#host'),mini=$('#mini');
+  function openMini(start,instant){
+    start=start||'home';
+    go(start,'reset');
+    if(instant){mini.classList.add('noanim');host.classList.add('noanim')}
+    mini.classList.add('on');host.classList.add('under');
+    if(instant)requestAnimationFrame(()=>{mini.classList.remove('noanim');host.classList.remove('noanim')});
+    syncTabs();
   }
-  function closeMini(){host.hidden=false;host.offsetHeight;host.classList.remove('away')}
-  $('#hBoost').onclick=()=>openMini(false);
+  function closeMini(){mini.classList.remove('on');host.classList.remove('under');syncTabs()}
+  function syncTabs(){
+    const scan=mini.classList.contains('on')&&S.stack[0]==='pay';
+    document.querySelectorAll('#hNav [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===(scan?'scan':'home')));
+  }
+  $('#hBoost').onclick=()=>{startClock();openMini('home')};
   let hT;function hToast(m){const t=$('#hToast');t.textContent=m;t.classList.add('show');clearTimeout(hT);hT=setTimeout(()=>t.classList.remove('show'),2000)}
-  host.addEventListener('click',e=>{const x=e.target.closest('[data-hx]');if(x)hToast(`${x.dataset.hx} · not part of this demo. Try 5G Boosters ✨`)});
+  const hxNote=x=>{if(mini.classList.contains('on'))toast(`${x} · not part of this demo`);else hToast(`${x} · not part of this demo. Try 5G Boosters ✨`)};
+  host.addEventListener('click',e=>{const x=e.target.closest('[data-hx]');if(x)hxNote(x.dataset.hx);const o=e.target.closest('[data-open]');if(o){startClock();openMini(o.dataset.open)}});
+  $('#hNav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;
+    if(t==='home'){if(mini.classList.contains('on'))closeMini();else $('.h-body').scrollTo({top:0,behavior:'smooth'})}
+    else if(t==='scan'){startClock();if(mini.classList.contains('on')&&S.view!=='pay')go('pay','push');else openMini('pay')}
+    else hxNote(b.dataset.hx)});
   const HCARD={money:['Prepaid Balance','Rs. 113.88','Valid till 23 Dec 2026'],data:['Anytime Data','8.6 GB','Valid till 12 Dec 2026'],voice:['Any Network Minutes','142 min','Valid till 12 Dec 2026'],sms:['SMS','380 SMS','Valid till 12 Dec 2026']};
   $('#hTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#hTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));const c=HCARD[b.dataset.t];$('#hcL').textContent=c[0];$('#hcV').textContent=c[1];$('#hcS').textContent=c[2]};
   // ?open=boosters skips MyDialog and lands straight in the mini program
-  if(new URLSearchParams(location.search).get('open')==='boosters')openMini(true);
+  if(new URLSearchParams(location.search).get('open')==='boosters')openMini('home',true);
 
-  $('#mpBack').onclick=()=>{if(S.view&&S.view!=='home')go('home');else closeMini()};
-  $('#mpMore').onclick=()=>toast('Share · Add to favourites · About this mini program');
+  // Back: one page at a time, then out to MyDialog home
+  $('#mpBack').onclick=()=>{if(S.stack.length>1){S.stack.pop();go(S.stack[S.stack.length-1],'pop')}else closeMini()};
+  $('#mpMore').onclick=()=>toast('Share · Add to favourites');
   $('#mpClose').onclick=closeMini;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.target.closest('input')&&$('#sheet').hidden&&mini.classList.contains('on'))$('#mpBack').click()});
 
   // ---- side panel: jump to any booster / puzzle state for reviews
   $('#prev').onclick=e=>{
