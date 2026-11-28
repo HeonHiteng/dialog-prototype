@@ -695,6 +695,42 @@ h2{font-weight:600;letter-spacing:0}
 .card,.btn,.bt,.opt,.h-ban{transition:transform .15s}
 .btn:active,.bt:active,.opt:active,.h-ban:active{transform:scale(.97)}
 @media (prefers-reduced-motion: reduce){.views .view,.host,.mini{transition:none!important}}
+
+/* ================= Minimal 5G Boosters home ================= */
+#v-home{padding-top:14px}
+#v-home>*+*{margin-top:12px}
+.mini-hdr{display:flex;justify-content:space-between;align-items:center;margin:0}
+#v-home .gx{margin-top:10px}
+#v-home .bz{margin-top:12px}
+/* DIA: a slim two-line suggestion */
+#diaTip{padding:12px 14px;gap:12px;align-items:center}
+#diaTip [data-i18n="spotted"]{display:none}
+#diaTip .dia-av{width:40px;height:40px;flex:none;cursor:pointer}
+#diaTip p{margin:0!important;font-size:13px;line-height:1.4;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#diaTip .tip-actions{margin-top:8px;gap:6px}
+#diaTip .tip-actions button{min-height:34px;padding:0 12px;font-size:12px}
+#diaTip .tip-actions .alt{display:none} /* the DIA face opens Ask DIA */
+#diaTip .dia-av{box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(225,25,91,.25)}
+/* shortcuts: four, evenly spaced */
+#v-home .qlinks{grid-template-columns:repeat(4,1fr);margin:16px 0 0}
+.qlinks span{position:relative}
+.ql-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--crimson);color:#fff;font:700 10px/18px inherit;font-style:normal;text-align:center;border:2px solid var(--screen)}
+.ql-badge[hidden]{display:none}
+/* gift: title + people, nothing else */
+.gift{margin-top:18px!important}
+.gift-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.gift-h b{font-size:15px}
+.gift .ppl{margin:0}
+.gift .share-log>*:nth-child(n+2){display:none}
+/* shop: one row that opens My boosters */
+.shoplink{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px!important;padding:12px 14px;background:#fff;border-radius:16px;box-shadow:var(--shadow);text-align:left;transition:transform .15s}
+.shoplink:active{transform:scale(.98)}
+.sl-ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:#d3155f;display:grid;place-items:center;flex:none}
+.sl-ic svg{width:22px;height:22px}
+.sl-t{flex:1;display:flex;flex-direction:column}
+.sl-t b{font-size:14px}.sl-t small{font-size:12px;color:var(--muted)}
+.sl-go{color:var(--muted)}
+#v-home .shop[hidden],#pzCard[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -777,20 +813,10 @@ h2{font-weight:600;letter-spacing:0}
 
       <!-- HOME -->
       <section class="view active" id="v-home">
-        <div class="hdr">
-          <div><div class="sub" data-i18n="gm">Good morning</div><h2 style="margin:0">Nadeesha</h2></div>
-          <div class="hdr-r">
-            <button class="langbtn" id="lang" aria-label="Change language">EN</button>
-            <button class="curr" data-wallet aria-label="GIGS balance and expiry"><span class="coin"></span><b class="balv">2,400</b><i>+</i></button>
-          </div>
-        </div>
-
-        <div class="qlinks">
-          <button data-go="pay"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Pay &amp; earn</button>
-          <button data-go="boost"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>My boosters</button>
-          <button data-go="community"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></span>Community</button>
-          <button data-go="play"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M14 8h4M16 6v4"/></svg></span>Puzzles</button>
-          <button data-go="dia"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>Ask DIA</button>
+        <!-- minimal home: balance → booster status + activate → DIA tip → shortcuts → gift → shop -->
+        <div class="hdr mini-hdr">
+          <button class="curr" data-wallet aria-label="GIGS balance and expiry"><span class="coin"></span><b class="balv">2,400</b><i>+</i></button>
+          <button class="langbtn" id="lang" aria-label="Change language">EN</button>
         </div>
         <button class="gx" id="gx" data-wallet hidden></button>
 
@@ -801,7 +827,7 @@ h2{font-weight:600;letter-spacing:0}
         </div>
 
         <div class="card dia-tip" id="diaTip" style="--c1:#f7941e;--c2:#e2382a">
-          <div class="dia-av"><i></i><i></i></div>
+          <button class="dia-av" data-go="dia" aria-label="Ask DIA"><i></i><i></i></button>
           <div>
             <b style="font-size:14px" data-i18n="spotted">DIA spotted something</b>
             <p class="sub" style="margin-top:2px" data-i18n="tip">Your bus reaches a busy cell near Kollupitiya in about 4 min. YouTube will likely buffer. Switch on 5G for streaming?</p>
@@ -809,17 +835,24 @@ h2{font-weight:600;letter-spacing:0}
           </div>
         </div>
 
-        <div class="card pz" id="pzCard"></div>
+        <div class="qlinks">
+          <button data-go="pay"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h6.5v6.5"/></svg></span>Pay &amp; earn</button>
+          <button data-go="boost"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>My boosters</button>
+          <button data-go="community"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></span>Community</button>
+          <button data-go="play"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M14 8h4M16 6v4"/></svg><em class="ql-badge" id="pzBadge" hidden></em></span>Puzzles</button>
+        </div>
 
-        <div class="card">
-          <div class="row"><b style="font-size:16px">Share a booster</b><span class="pill">🎁 from your inventory</span></div>
-          <p class="sub" style="margin-top:4px">Gift boosters to family and friends. They land instantly and keep their expiry date.</p>
+        <!-- the full puzzle card lives on the Puzzles page now; kept (hidden) because the puzzle code still renders into it -->
+        <div class="card pz" id="pzCard" hidden></div>
+
+        <div class="gift">
+          <div class="gift-h"><b>Gift a booster</b><span class="sub">Lands instantly</span></div>
           <div class="ppl" id="ppl"></div>
           <div class="share-log" id="shareLog"></div>
         </div>
 
-        <div class="sec-h"><b>Booster shop</b><span class="sub">5G for the apps you use most</span></div>
-        <div class="shop" id="shop"></div>
+        <button class="shoplink" data-go="boost"><span class="sl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="sl-t"><b>Booster shop</b><small>Bigger 5G boosters from Rs 149</small></span><svg class="sl-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="shop" id="shop" hidden></div>
       </section>
 
       <!-- PAY -->
@@ -1464,7 +1497,9 @@ h2{font-weight:600;letter-spacing:0}
   const resetIn=()=>Date.UTC(2026,0,1)-5.5*HR+(puzzleDay()+1)*DAY-Date.now();
   let pzDay=puzzleDay();
   function renderPz(){
-    const n=S.pzOverride!=null?S.pzOverride:solvedToday(),el=$('#pzCard'),dots=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
+    const n=S.pzOverride!=null?S.pzOverride:solvedToday(),el=$('#pzCard'),
+      bd=$('#pzBadge');if(bd){bd.hidden=n>=3;bd.textContent=3-n};
+    const dots=[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('');
     let rk=null;try{rk=JSON.parse(lsGet(`dp:rank:${puzzleDay()}`))}catch(_){}
     const rkTxt=rk?`<div class="pz-rank">🏆 #${rk.fRank} of ${rk.fTotal} friends · Top ${rk.top}%${rk.all?' overall':''}</div>`:'';
     el.classList.toggle('done',n>=3);
