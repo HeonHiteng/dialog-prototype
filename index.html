@@ -731,6 +731,36 @@ h2{font-weight:600;letter-spacing:0}
 .sl-t b{font-size:14px}.sl-t small{font-size:12px;color:var(--muted)}
 .sl-go{color:var(--muted)}
 #v-home .shop[hidden],#pzCard[hidden]{display:none!important}
+
+/* ================= Design system pass: calm, consistent, one voice ================= */
+:root{--r-card:16px;--r-btn:14px;--shadow-1:0 1px 2px rgba(40,16,48,.05),0 6px 16px -8px rgba(40,16,48,.12)}
+.phone .screen{-webkit-font-smoothing:antialiased}
+/* one title per page: the app bar already says it */
+#v-pay [data-i18n="scanH"],#v-play .play-head h2{display:none}
+#v-play .play-head .sub{margin-top:2px}
+/* cards: one radius, one soft shadow, no outlines */
+.views .card,.shoplink,.play-strip{border:0!important;border-radius:var(--r-card)!important;box-shadow:var(--shadow-1)!important;background:#fff}
+/* buttons: sentence case, steady weight, no shouting */
+.btn,.msg .acts button,.tip-actions button,.pz-btn,.shopc-cta,.inv-go,.buy-cta,.gx-go,.btabs button,.az-reward small{text-transform:none!important;letter-spacing:0!important}
+.btn{border-radius:var(--r-btn);min-height:50px;font-size:15px;font-weight:600}
+.btn.ghost{background:var(--accent-soft);color:var(--plum)}
+.msg .acts button,.tip-actions button,.inv-go,.buy-cta,.pz-btn{border-radius:12px;font-weight:600}
+.msg .acts button.alt{box-shadow:inset 0 0 0 1.5px #e6dde8}
+.gx-go{font-size:12px;font-weight:700}
+/* tabs inside a page: a light segmented control instead of a purple band */
+.bs-head{background:transparent!important;margin:0 0 6px!important;padding:0!important}
+.btabs{background:#ece6ee!important;padding:4px!important;border-radius:14px!important;gap:4px!important;margin:0!important}
+.btabs button{border-radius:11px!important;min-height:38px!important;color:var(--muted)!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important}
+.btabs button.on{background:#fff!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(40,16,48,.12)!important}
+.btabs button em{background:#f4eef4!important;color:var(--plum)!important}
+/* section headings */
+.sec-h{margin-top:22px}
+.sec-h b{font-size:15px;font-weight:700}
+/* sheets and toasts: softer motion */
+.sh-p{border-radius:24px 24px 0 0;transition:transform .4s cubic-bezier(.2,.9,.25,1)!important}
+.toast{border-radius:14px;box-shadow:0 10px 30px -10px rgba(20,8,24,.45)}
+/* keyboard focus is visible but quiet */
+.phone button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1019,6 +1049,7 @@ h2{font-weight:600;letter-spacing:0}
     const nv=$('#v-'+v),ov=$('#v-'+cur),D=340;
     document.querySelectorAll('.views .view').forEach(x=>{if(x!==nv&&x!==ov)x.classList.remove('active','behind','leaving')});
     if(!nv)return;
+    if(v==='boost'&&typeof renderBoost==='function')renderBoost(); // fill My boosters however it is reached
     if(mode==='reset'||nv===ov||!ov){
       document.querySelectorAll('.views .view').forEach(x=>{x.classList.remove('behind','leaving');x.classList.toggle('active',x===nv)});
       nv.scrollTop=0;
