@@ -28,7 +28,7 @@ All names, numbers and scores are placeholders. The Sinhala and Tamil text needs
 python -m http.server 8765
 ```
 
-Open http://localhost:8765
+Open http://localhost:8765 (it starts on the MyDialog home; tap **5G Boosters** to open the mini program). Add `?open=boosters` to skip straight into it.
 
 ## Deploy
 
