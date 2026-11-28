@@ -761,6 +761,50 @@ h2{font-weight:600;letter-spacing:0}
 .toast{border-radius:14px;box-shadow:0 10px 30px -10px rgba(20,8,24,.45)}
 /* keyboard focus is visible but quiet */
 .phone button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+
+/* ================= 5G Boosters home: one clean column ================= */
+#v-home{padding:12px 16px 28px}
+#v-home>*+*{margin-top:0}
+/* 1. balance + language, expiry as one quiet line */
+#v-home .mini-hdr{margin:0}
+#v-home .gx{margin:8px 0 0;padding:0 2px;background:none;box-shadow:none;border-radius:0;font-size:12px;color:var(--muted);gap:6px;min-height:28px}
+#v-home .gx b{color:#c2410c;font-weight:700}
+#v-home .gx-ic{font-size:13px}
+#v-home .gx-go{margin-left:auto;font-size:12px}
+/* 2. status: one full-width card */
+#v-home .bz{display:flex!important;flex-direction:column;gap:0;margin-top:14px!important}
+#bind{min-height:0!important;border-radius:18px!important}
+#bind.none{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"g l" "g s";align-items:center;column-gap:16px;row-gap:2px;padding:18px;border:0!important;background:#fff!important;box-shadow:var(--shadow-1)}
+#bind.none .bi-4g{grid-area:g;margin:0;font-size:36px;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1}
+#bind.none .bi-4g small{margin:4px 0 0;font-size:11px;color:var(--muted);font-weight:600}
+#bind.none .bi-lbl{grid-area:l;font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)!important}
+#bind.none .bi-s{grid-area:s;margin:0;font-size:13px}
+#bind.none .bi-ready{display:none}
+#bind.on{padding:16px 18px}
+#bind.on .apps{display:none}
+#bind.on .bi-bar{margin-top:12px}
+/* 3. Turn on 5G: three equal tiles */
+.bz-h{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px}
+.bz-h b{font-size:15px}
+#bacts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px}
+#bacts .bact{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;padding:16px 6px 14px;min-height:0;border-radius:16px;box-shadow:var(--shadow-1)}
+#bacts .bact.on{box-shadow:0 0 0 2px var(--c1),var(--shadow-1)}
+#bacts .ba-ic{width:48px;height:48px;font-size:24px}
+#bacts .ba-l small{display:none}
+#bacts .bact.on .ba-l small{display:block;font-size:10px;letter-spacing:0;text-transform:none;color:var(--c1);margin-bottom:2px}
+#bacts .ba-l b{font-size:13px;white-space:normal;line-height:1.2}
+#bacts .ba-n{display:block!important;position:static;background:none!important;border:0;color:var(--muted);font-size:11px;font-weight:600;height:auto;padding:0;min-width:0;margin-top:-4px}
+#bacts .ba-n::after{content:" ready"}
+#bacts .ba-n:empty{display:block}
+#bacts .ba-n:empty::before{content:"Buy"}
+#bacts .ba-n:empty::after{content:""}
+/* 4. DIA + shortcuts */
+#v-home #diaTip{margin-top:16px}
+#v-home .qlinks{margin-top:20px}
+/* 5. gift + shop: one grouped card */
+#v-home .group{margin-top:20px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-1);overflow:hidden}
+#v-home .group .gift{margin:0!important;padding:16px 16px 14px}
+#v-home .group .shoplink{margin:0!important;border-radius:0!important;box-shadow:none!important;border-top:1px solid #f0eaf1!important;padding:14px 16px}
 </style>
 </head>
 <body>
@@ -853,6 +897,7 @@ h2{font-weight:600;letter-spacing:0}
         <!-- booster status + one activate button per booster -->
         <div class="bz">
           <div class="bind none" id="bind" role="status" aria-live="polite"></div>
+          <div class="bz-h"><b>Turn on 5G</b><span class="sub">Pick what you're doing</span></div>
           <div class="bacts" id="bacts"></div>
         </div>
 
@@ -875,6 +920,7 @@ h2{font-weight:600;letter-spacing:0}
         <!-- the full puzzle card lives on the Puzzles page now; kept (hidden) because the puzzle code still renders into it -->
         <div class="card pz" id="pzCard" hidden></div>
 
+        <div class="group">
         <div class="gift">
           <div class="gift-h"><b>Gift a booster</b><span class="sub">Lands instantly</span></div>
           <div class="ppl" id="ppl"></div>
@@ -882,6 +928,7 @@ h2{font-weight:600;letter-spacing:0}
         </div>
 
         <button class="shoplink" data-go="boost"><span class="sl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="sl-t"><b>Booster shop</b><small>Bigger 5G boosters from Rs 149</small></span><svg class="sl-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
         <div class="shop" id="shop" hidden></div>
       </section>
 
@@ -1252,7 +1299,7 @@ h2{font-weight:600;letter-spacing:0}
     document.querySelectorAll('[data-k="mbt"]').forEach(e=>e.textContent=mbTxt(a.mbTotal));
   }
   function renderActs(){
-    $('#bacts').innerHTML=Object.keys(BT).map(k=>{const on=S.active&&S.active.type===k;return `<button class="bact${on?' on':''}" data-boost="${k}" style="${tc(k)}"><span class="ba-ic">${BT[k].ic}</span><span class="ba-l"><small>${on?'Active now':'Activate'}</small><b>${BT[k].name}</b></span><em class="ba-n">${count(k)||''}</em></button>`}).join('');
+    $('#bacts').innerHTML=Object.keys(BT).map(k=>{const on=S.active&&S.active.type===k;return `<button class="bact${on?' on':''}" data-boost="${k}" style="${tc(k)}"><span class="ba-ic">${BT[k].ic}</span><span class="ba-l"><small>${on?'Active now':'Activate'}</small><b>${BT[k].name.replace(/ Booster$/,'')}</b></span><em class="ba-n">${count(k)||''}</em></button>`}).join('');
     const on=S.active&&S.active.type==='binge';
     $('#tipAct').textContent=on?'🍿 Binge Booster is on ✓':'🍿 Activate Binge Booster';$('#tipAct').disabled=on;
   }
@@ -1568,7 +1615,7 @@ h2{font-weight:600;letter-spacing:0}
     go(start,'reset');
     if(instant){mini.classList.add('noanim');host.classList.add('noanim')}
     mini.classList.add('on');host.classList.add('under');
-    if(instant)requestAnimationFrame(()=>{mini.classList.remove('noanim');host.classList.remove('noanim')});
+    if(instant)setTimeout(()=>{mini.classList.remove('noanim');host.classList.remove('noanim')},60);
     syncTabs();
   }
   function closeMini(){mini.classList.remove('on');host.classList.remove('under');syncTabs()}
