@@ -151,9 +151,7 @@
     render();
     if (done) {
       msgEl.textContent = done.revealed ? t('revealed') : '🎉 ' + t('olindaWin'); msgEl.className = 'msg good';
-      var sb = DP.h('<button class="btn primary wide">' + t('share') + '</button>');
-      sb.onclick = function () { DP.resultModal('olinda', ctx.day, summary(done)); };
-      root.appendChild(sb);
+      setTimeout(function () { DP.resultModal('olinda', ctx.day, summary(done)); }, 0);
     } else if (line.length >= M || (line.length && !E.legal(cur()).length)) { line.pop(); states.pop(); disp = cloneState(cur()); render(); }
     return { destroy: function () { if (!finished) persist(); timer.stop(); busy = false; fast = true; } };
   }

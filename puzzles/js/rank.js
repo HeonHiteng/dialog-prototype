@@ -1,7 +1,7 @@
 /* Ranking tracker, in the style of LinkedIn's daily games:
    - your percentile against everyone who played today ("Top 12%"), plus a playful brag line
-   - a friends leaderboard (MyDialog contacts) with streaks and nudges
-   - your rank in Sri Lanka and in your district
+   - a contacts leaderboard (MyDialog contacts) shown on each game's results screen, with Boop! nudges
+   - your rank in Sri Lanka and in your district, under See full leaderboard
    Other players are simulated with a seeded generator, so a day's board stays the same across reloads.
    A real build would fetch these numbers from the server. English only for now. */
 (function () {
@@ -86,77 +86,63 @@
       fRank: me.rank, fTotal: b.played.length, brag: BRAG[game].replace('{p}', brag) };
   };
 
-  /* ---------- UI ---------- */
+  /* ---------- UI: everything lives inside the game, LinkedIn style ---------- */
   function avatar(r) { return '<span class="lb-av" style="background:' + r.color + '">' + (r.you ? 'You' : esc(r.name[0])) + '</span>'; }
-  function medal(n) { return n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : n; }
-  function row(r) {
-    return '<div class="lb-row' + (r.you ? ' you' : '') + '"><span class="lb-rk">' + medal(r.rank) + '</span>' + avatar(r) +
-      '<span class="lb-nm">' + esc(r.you ? 'You' : r.name) + (r.streak ? '<small>🔥 ' + r.streak + '-day streak</small>' : '') + '</span>' +
-      '<b class="lb-t">' + DP.fmtTime(r.ms) + '</b></div>';
-  }
-  function waitRow(r) {
-    return '<div class="lb-row wait">' + '<span class="lb-rk">–</span>' + avatar(r) + '<span class="lb-nm">' + esc(r.you ? 'You' : r.name) +
-      '<small>' + (r.you ? 'Not solved yet' : 'Hasn’t played yet') + '</small></span>' +
-      (r.you ? '' : '<button class="btn small lb-nudge" data-nudge="' + esc(r.name) + '">Nudge</button>') + '</div>';
-  }
+  function flawless(name, game, d) { return rng(hash('fl' + name + game + d))() < 0.3; }
+  function gameName(game) { return DP.GAMES[game] ? DP.t(DP.GAMES[game].nameKey) : NAME[game]; }
+  function contacts(game, d) { return DP.board(game, d).played.filter(function (r) { return !r.you; }); }
 
-  /** Block inside the end-of-game modal. */
-  DP.rankBlock = function (game, d) {
-    var info = DP.rankInfo(game, d), b = DP.board(game, d);
-    if (!info) return '<div class="rank"><p class="muted small">Revealed solutions aren’t ranked. Solve tomorrow’s puzzle to get on the board.</p>' +
-      '<a class="btn ghost wide" href="#/leaderboard/' + game + '">🏆 See how friends did</a></div>';
-    // you plus the people right around you, like LinkedIn's connections strip
-    var i = b.played.findIndex(function (r) { return r.you; }), from = Math.max(0, Math.min(i - 1, b.played.length - 3));
-    var near = b.played.slice(from, from + 3);
-    DP.saveRankSummary(d);
-    return '<div class="rank"><div class="rank-top"><b>Top ' + info.top + '%</b><span>of ' + fmt(info.n) + ' players today</span></div>' +
-      '<p class="rank-brag">' + ICON[game] + ' ' + info.brag + '</p>' +
-      '<div class="rank-sub"><span>#' + info.fRank + ' of ' + info.fTotal + ' friends</span><span>#' + fmt(info.dRank) + ' in ' + info.district + '</span></div>' +
-      (penalty(game, DP.result(game, d)) ? '<p class="muted small">Ranked on ' + DP.fmtTime(info.ms) + ' · ' + penalty(game, DP.result(game, d)) + '</p>' : '') +
-      '<div class="lb-list mini">' + near.map(row).join('') + '</div>' +
-      '<a class="btn ghost wide" href="#/leaderboard/' + game + '">🏆 Full leaderboard</a></div>';
-  };
-  DP.rankShareLine = function (game, d) { var i = DP.rankInfo(game, d); return i ? '\n🏆 Top ' + i.top + '% today · #' + i.fRank + ' of ' + i.fTotal + ' friends' : ''; };
-
-  /** Hub card. */
-  DP.rankCard = function (d) {
-    var all = DP.rankInfo('all', d), best = null;
-    GAMES.forEach(function (g) { var i = DP.rankInfo(g, d); if (i && (!best || i.fRank < best.i.fRank)) best = { g: g, i: i }; });
-    var line;
-    if (all) line = '<b>#' + all.fRank + ' of ' + all.fTotal + ' friends</b> overall · Top ' + all.top + '% in Sri Lanka';
-    else if (best) line = '<b>#' + best.i.fRank + ' of ' + best.i.fTotal + ' friends</b> on ' + NAME[best.g] + '. Finish all 3 for an overall rank.';
-    else { var lead = DP.board('rush', d).played[0]; line = lead ? esc(lead.name) + ' leads Tuk-Tuk Rush in ' + DP.fmtTime(lead.ms) + '. Can you beat it?' : 'Solve a puzzle to get ranked.'; }
-    return '<a class="card game-card lb-card" href="#/leaderboard/' + (all ? 'all' : best ? best.g : 'rush') + '"><div class="card-art">🏆</div><div class="card-body"><h3>Today’s leaderboard</h3><p>' + line + '</p></div><span class="btn ghost small">View</span></a>';
+  /** Strip on the game screen and hub: how many of your contacts played today. */
+  DP.contactsCount = function (game, d) { return contacts(game, d).length; };
+  DP.contactsStrip = function (game, d) {
+    var c = contacts(game, d), lead = c[0];
+    if (!c.length) return '<div class="ct-strip"><span class="ct-txt">Be the first of your contacts to play today</span></div>';
+    return '<div class="ct-strip"><span class="ct-stack">' + c.slice(0, 4).map(avatar).join('') + '</span><span class="ct-txt"><b>' + c.length + ' contacts</b> played today' +
+      (lead ? ' · ' + esc(lead.name) + ' leads in ' + DP.fmtTime(lead.ms) : '') + '</span></div>';
   };
 
-  /** Saved for the host app's Daily Puzzles card. */
-  DP.saveRankSummary = function (d) {
-    var all = DP.rankInfo('all', d), any = all || GAMES.map(function (g) { return DP.rankInfo(g, d); }).filter(Boolean).sort(function (a, b) { return a.fRank - b.fRank; })[0];
-    if (any) DP.store.set('rank:' + d, { fRank: any.fRank, fTotal: any.fTotal, top: any.top, all: !!all });
+  /** The results screen that replaces the board once you've finished. */
+  DP.resultView = function (game, d, o) {
+    var res = DP.result(game, d), info = DP.rankInfo(game, d), b = DP.board(game, d), g = DP.GAMES[game];
+    var others = b.played.filter(function (r) { return !r.you; });
+    var waiting = b.waiting.filter(function (r) { return !r.you; });
+    var won = res && res.won;
+    var chips = o.lines.filter(function (l) { return l[0] !== DP.t('time'); })
+      .map(function (l) { return '<span>' + esc(l[0]) + ' <b>' + esc(l[1]) + '</b></span>'; }).join('') + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '');
+    // you plus the top of the board; the rest opens with "See full leaderboard"
+    var mine = b.played.findIndex(function (r) { return r.you; });
+    var show = function (i) { return i < 4 || i === mine; };
+    var rows = b.played.map(function (r, i) {
+      var flaw = r.you ? (won && !penalty(game, res)) : flawless(r.name, game, d);
+      var sub = r.you ? (info ? '🌍 You outplayed ' + info.pct + '% of players in Sri Lanka today!' : '') :
+        flaw ? 'Flawless 💎' : r.streak ? '🔥 ' + r.streak + '-day streak' : '';
+      if (r.you && flaw) sub += ' Flawless 💎';
+      return '<div class="res-row' + (r.you ? ' you' : '') + (show(i) ? '' : ' more') + '"><span class="res-rk">' + r.rank + '</span>' + avatar(r) +
+        '<span class="res-nm">' + (r.you ? 'You' : esc(r.name)) + (sub ? '<small>' + sub + '</small>' : '') + '</span><b class="res-t">' + DP.fmtTime(r.ms) + '</b></div>';
+    }).join('');
+    var hidden = b.played.some(function (r, i) { return !show(i); });
+    var next = DP.GAME_IDS.filter(function (x) { return x !== game && !DP.result(x, d); })[0];
+    return '<section class="res" data-game="' + game + '">' +
+      '<div class="res-hero"><span class="res-ic">' + (o.icon || g.icon) + '</span><p class="res-no">' + esc(gameName(game)) + ' #' + (d + 1) + '</p>' +
+        '<h2>' + (won ? 'Solved in ' + DP.fmtTime(res.ms) : esc(o.title)) + '</h2>' + (chips ? '<div class="res-chips">' + chips + '</div>' : '') +
+        '<div class="res-acts"><button class="res-btn" data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy score</button>' +
+        '<button class="res-btn" data-act="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share via</button></div></div>' +
+      (DP.sponsor ? '<div class="spn-offer" style="--b:' + DP.SPONSOR[game].color + '"><span class="spn-ic">' + DP.SPONSOR[game].icon + '</span><span><small>Presented by ' + esc(DP.SPONSOR[game].brand) + '</small><b>' + esc(DP.SPONSOR[game].offer) + '</b></span><button data-act="coupon">Get coupon</button></div>' : '') +
+      '<div class="res-card">' +
+        '<div class="res-ch"><span class="ct-stack">' + others.slice(0, 3).map(avatar).join('') + '</span><span><b>' + others.length + ' contacts</b> played today</span></div>' +
+        (info ? '' : '<p class="res-note">Revealed solutions aren’t ranked. Solve tomorrow’s to get on the board.</p>') +
+        '<div class="res-list">' + rows + '</div>' +
+        (info ? '<div class="res-stats more"><span>Top <b>' + info.top + '%</b> of ' + fmt(info.n) + ' in Sri Lanka</span><span><b>#' + fmt(info.dRank) + '</b> in ' + info.district + '</span>' +
+          (penalty(game, res) ? '<span>Ranked on ' + DP.fmtTime(info.ms) + ' · ' + penalty(game, res) + '</span>' : '') + '</div>' : '') +
+        (waiting.length ? '<p class="res-nudge-h">Nudge contacts who haven’t played yet 👇</p>' + waiting.map(function (r) {
+          return '<div class="res-row wait">' + avatar(r) + '<span class="res-nm">' + esc(r.name) + '</span><button class="res-boop" data-boop="' + esc(r.name) + '">👋 Boop!</button></div>';
+        }).join('') : '') +
+        (hidden || info ? '<button class="res-all" data-act="all">See full leaderboard</button>' : '') +
+      '</div>' +
+      '<div data-chestcta></div>' +
+      (next ? '<a class="btn primary wide" href="#/' + next + '">Next: ' + DP.GAMES[next].icon + ' ' + esc(gameName(next)) + '</a>' : '') +
+      '<p class="countdown">' + DP.t('nextIn') + ' <b data-countdown>' + DP.fmtCountdown(DP.msToNext()) + '</b></p>' +
+      '<div class="res-foot"><button class="btn ghost" data-act="board">View my board</button><a class="btn ghost" href="#/">All puzzles</a></div></section>';
   };
-
-  /** Full leaderboard page: #/leaderboard/<all|rush|mines|olinda> */
-  DP.renderLeaderboard = function (app, game) {
-    var d = DP.today(); if (!NAME[game]) game = 'all';
-    var info = DP.rankInfo(game, d), b = DP.board(game, d);
-    var tabs = ['all'].concat(GAMES).map(function (g) { return '<a class="' + (g === game ? 'on' : '') + '" href="#/leaderboard/' + g + '">' + ICON[g] + ' ' + TAB[g] + '</a>'; }).join('');
-    var you = info
-      ? '<section class="card lb-you"><div class="lb-big"><b>#' + info.fRank + '</b><span>of ' + info.fTotal + ' friends</span></div><div class="lb-facts">' +
-        '<div><b>Top ' + info.top + '%</b><span>of ' + fmt(info.n) + ' in Sri Lanka</span></div><div><b>#' + fmt(info.dRank) + '</b><span>of ' + fmt(info.dn) + ' in ' + info.district + '</span></div>' +
-        '<div><b>' + DP.fmtTime(info.ms) + '</b><span>' + (game === 'all' ? 'combined time' : 'your time') + '</span></div></div><p class="rank-brag">' + ICON[game] + ' ' + info.brag + '</p></section>'
-      : '<section class="card lb-you empty"><b>' + (game === 'all' ? 'Solve all 3 puzzles to get an overall rank' : 'Solve today’s ' + NAME[game] + ' to get ranked') + '</b>' +
-        '<p class="muted small">' + fmt(players(game, d)) + ' people have played today.</p>' +
-        '<a class="btn primary wide" href="#/' + (game === 'all' ? (GAMES.filter(function (g) { return !DP.result(g, d); })[0] || 'rush') : game) + '">Play now</a></section>';
-    app.innerHTML = '<header class="game-head"><a class="icon-btn" href="#/" aria-label="Back">‹</a><div class="title"><h1>🏆 Leaderboard</h1><p>' +
-      esc(DP.dateLabel(d)) + ' · ' + DP.t('puzzleNo', { n: d + 1 }) + '</p></div><span style="width:40px"></span></header>' +
-      '<main class="lb-page"><nav class="lb-tabs">' + tabs + '</nav>' + you +
-      '<h3 class="lb-h">Friends <small>MyDialog contacts who play</small></h3><section class="card lb-list">' +
-      b.played.map(row).join('') + b.waiting.map(waitRow).join('') + '</section>' +
-      '<p class="muted small lb-note">Ranked by time. Extra moves (+5s each), pothole hits (+10s) and Olinda retries (+15s) add to your time. Revealed solutions aren’t ranked. Boards reset at midnight.</p>' +
-      '<p class="countdown">' + DP.t('nextIn') + ' <b data-countdown>' + DP.fmtCountdown(DP.msToNext()) + '</b></p></main>';
-    app.querySelectorAll('[data-nudge]').forEach(function (bt) {
-      bt.onclick = function () { bt.disabled = true; bt.textContent = 'Nudged ✓'; DP.toast('👋 Nudge sent to ' + bt.dataset.nudge); };
-    });
-    if (info) DP.saveRankSummary(d);
-  };
+  DP.rankShareLine = function (game, d) { var i = DP.rankInfo(game, d); return i ? '\n🏆 Top ' + i.top + '% today · #' + i.fRank + ' of ' + i.fTotal + ' contacts' : ''; };
 })();

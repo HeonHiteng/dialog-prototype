@@ -96,3 +96,10 @@ html.dialog .lb-card .card-art { background: var(--gold-soft); }
 /* inside MyDialog the host app pays puzzle rewards in Dialog Star Points and shows the streak itself,
    so the mini-app's own streak/reward card is hidden to avoid two different counters */
 html.dialog .reward { display: none; }
+
+/* results + strip in the MyDialog skin */
+html.dialog .res-hero { background: linear-gradient(150deg, #6d1b5f, #e1195b); }
+html.dialog .res-row.you { background: var(--accent-soft); }
+html.dialog .res-row.you .res-nm small { color: #c0124f; }
+html.dialog .res-stats span { background: #f7f3f8; }
+html.dialog .badge.ct { background: #eef2ff; color: #3949ab; }

@@ -16,7 +16,7 @@
       '<div><span>' + t('time') + '</span><b data-time>0:00</b></div></div>' +
       '<div class="mine-board" style="--w:' + W + '"></div>' +
       '<div class="controls"><div class="seg" role="group"><button class="on" data-mode="dig">🔍 ' + t('modeDig') + '</button>' +
-      '<button data-mode="flag">🚧 ' + t('modeFlag') + '</button></div></div>';
+      '<button data-mode="flag">' + (DP.sponsor ? '🍪 ' : '🚧 ') + t('modeFlag') + '</button></div></div>';
     var grid = root.querySelector('.mine-board'), timeEl = root.querySelector('[data-time]');
     var cells = [];
     for (var i = 0; i < n; i++) { var c = DP.h('<button class="mc" data-i="' + i + '"></button>'); grid.appendChild(c); cells.push(c); }
@@ -28,8 +28,8 @@
         if (flags[i] || hit[i]) left--;
         if (hit[i]) { cls += ' hit'; c.textContent = ''; }
         else if (revealed[i]) { cls += ' open n' + b.nums[i]; c.textContent = b.nums[i] || ''; }
-        else if (flags[i]) { cls += ' flag'; c.textContent = '🚧'; }
-        else if (finished && b.mines[i]) { cls += ' flag'; c.textContent = '🚧'; }
+        else if (flags[i]) { cls += ' flag'; c.textContent = DP.sponsor ? '' : '🚧'; }
+        else if (finished && b.mines[i]) { cls += ' flag'; c.textContent = DP.sponsor ? '' : '🚧'; }
         else c.textContent = '';
         if (winAnim && revealed[i]) { cls += ' wave'; c.style.animationDelay = ((i % W) + Math.floor(i / W)) * 25 + 'ms'; }
         c.className = cls;
@@ -113,9 +113,7 @@
 
     render();
     if (done) {
-      var sb = DP.h('<button class="btn primary wide">' + t('share') + '</button>');
-      sb.onclick = function () { DP.resultModal('mines', ctx.day, summary(done)); };
-      root.appendChild(sb);
+      setTimeout(function () { DP.resultModal('mines', ctx.day, summary(done)); }, 0);
     }
     return { destroy: function () { if (!finished) persist(); timer.stop(); } };
   }

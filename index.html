@@ -114,16 +114,6 @@ h2{font-size:22px;letter-spacing:-.01em;margin:6px 0 4px}
 .inbar input{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--ink);outline:none;min-width:0}
 .inbar button{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}
 
-/* arenas */
-.map{margin-top:14px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.map svg{display:block;width:100%}
-.zone{cursor:pointer}
-.zone circle.pulse{animation:pulse 2.2s ease-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{from{transform:scale(.6);opacity:.7}to{transform:scale(1.6);opacity:0}}
-.stat{display:flex;gap:10px;margin-top:14px}
-.stat .card{flex:1;margin:0;padding:12px}
-.stat b{font-size:22px;display:block;letter-spacing:-.02em}
-.stat span{font-size:12px;color:var(--muted)}
 
 /* together */
 .match-head{display:flex;justify-content:space-between;align-items:center}
@@ -603,13 +593,6 @@ h2{font-weight:600;letter-spacing:0}
 /* ---------- v6: Community, Star Points wallet ---------- */
 .ctabs{grid-template-columns:1fr 1fr}
 .cpane[hidden]{display:none}
-.cpane .map{border:0;border-radius:14px;box-shadow:var(--shadow)}
-.az-reward{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:12px;background:#f7f3f8}
-.az-reward .inv-tile{width:50px;height:50px}
-.az-reward .inv-tile b{font-size:12px}
-.az-reward small{display:block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--orange)}
-.az-reward b{display:block;font-size:14px}
-.az-reward span{font-size:12px;color:var(--muted)}
 #matchJoin .btn.ghost{margin-top:10px}
 .mhow div{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45}
 .mhow span{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--plum)}
@@ -639,7 +622,7 @@ h2{font-weight:600;letter-spacing:0}
 .composer{position:sticky;bottom:0;margin:0 -18px;padding-top:24px}
 /* calmer for people who turn motion off: stop the decorative loops, keep the story */
 @media (prefers-reduced-motion: reduce){
-  .scanline,.zone circle.pulse,.crowd circle,.dia-av i,.live::before,.confetti i{animation:none!important}
+  .scanline,.crowd circle,.dia-av i,.live::before,.confetti i{animation:none!important}
   .confetti{display:none}
 }
 
@@ -733,7 +716,7 @@ h2{font-weight:600;letter-spacing:0}
 /* cards: one radius, one soft shadow, no outlines */
 .views .card,.shoplink,.play-strip{border:0!important;border-radius:var(--r-card)!important;box-shadow:var(--shadow-1)!important;background:#fff}
 /* buttons: sentence case, steady weight, no shouting */
-.btn,.msg .acts button,.tip-actions button,.pz-btn,.shopc-cta,.inv-go,.buy-cta,.gx-go,.btabs button,.az-reward small{text-transform:none!important;letter-spacing:0!important}
+.btn,.msg .acts button,.tip-actions button,.pz-btn,.shopc-cta,.inv-go,.buy-cta,.gx-go,.btabs button{text-transform:none!important;letter-spacing:0!important}
 .btn{border-radius:var(--r-btn);min-height:50px;font-size:15px;font-weight:600}
 .btn.ghost{background:var(--accent-soft);color:var(--plum)}
 .msg .acts button,.tip-actions button,.inv-go,.buy-cta,.pz-btn{border-radius:12px;font-weight:600}
@@ -761,34 +744,26 @@ h2{font-weight:600;letter-spacing:0}
 .h-top .h-bell{margin-left:0}
 .mp-bar .sp-chip{margin-right:2px}
 .mini-hdr{justify-content:flex-end}
-#v-home .qlinks{grid-template-columns:repeat(3,1fr)}
+#v-home .qlinks{grid-template-columns:repeat(4,1fr)}
 .h-tile.boost .h-ic svg{width:30px;height:30px;filter:drop-shadow(0 0 6px rgba(255,200,60,.6))}
 .h-cnt{position:absolute;top:-6px;right:6px;z-index:1;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e1195b;color:#fff;font:700 10px/18px Poppins,system-ui,sans-serif;font-style:normal;border:2px solid var(--screen)}
 .h-cnt[hidden]{display:none}
+/* Games tile pill: same spot as "New", centred over the icon */
+.h-earn{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:1;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font:700 9.5px/1 Poppins,system-ui,sans-serif;font-style:normal;padding:4px 7px;border-radius:99px;color:#fff;background:linear-gradient(120deg,#f37021,#e1195b);box-shadow:0 4px 10px -4px rgba(225,25,91,.6);animation:earnGlow 2.4s ease-in-out infinite}
+.h-earn i{font-style:normal;font-size:10px;line-height:1}
+.h-earn[hidden]{display:none}
+.h-earn.wait{background:#fff;color:var(--plum);box-shadow:0 0 0 1px #ead9e7,0 3px 8px -4px rgba(70,20,60,.3);animation:none;font-variant-numeric:tabular-nums}
+.h-earn.calm{background:var(--plum);animation:none}
+@keyframes earnGlow{0%,100%{box-shadow:0 4px 10px -4px rgba(225,25,91,.6)}50%{box-shadow:0 4px 14px -2px rgba(243,112,33,.75)}}
+@media (prefers-reduced-motion: reduce){.h-earn{animation:none}}
 /* Games: Star Points rewards panel above the puzzles */
 #v-play{padding-top:10px!important}
-.sp-pz{flex:none;margin:0 14px 8px;padding:12px 14px;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-1);display:flex;flex-direction:column;gap:8px}
-.spz-top{display:flex;align-items:center;gap:10px}
-.spz-dots{display:flex;flex-direction:column;gap:3px;flex:none}
-.spz-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.spz-dots i.on{background:var(--good)}
-.spz-h{flex:1;min-width:0}
-.spz-h b{display:block;font-size:13.5px;line-height:1.3}
-.spz-h small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
-.spz-info{width:26px;height:26px;border-radius:50%;flex:none;background:var(--accent-soft);color:var(--plum);font-weight:700;font-size:13px}
-.spz-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid #f1edf3}
-.spz-ic{width:18px;text-align:center;flex:none}
-.spz-t{flex:1;min-width:0;line-height:1.35}
-.spz-st{display:flex;gap:2px;flex:none}
-.spz-st i{width:7px;height:7px;border-radius:2px;background:var(--line)}
-.spz-st i.on{background:var(--orange,#f37021)}
-.spz-bar{width:64px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;flex:none;display:block}
-.spz-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
-.spz-mb .spz-t{color:#c2410c}
 /* wallet */
 .wl-ok{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--good-soft);font-size:12.5px;line-height:1.45}
 .wl-ok b{color:var(--good)}
 .wl-cap{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.spz-bar{width:64px;height:6px;border-radius:99px;background:var(--line);overflow:hidden;flex:none;display:block}
+.spz-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
 .wl-cap .spz-bar{width:90px}
 /* reward reveal */
 .cel-note{margin-top:14px;font-size:12.5px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);max-width:290px;line-height:1.4;animation:rise .4s .45s both}
@@ -812,14 +787,10 @@ h2{font-weight:600;letter-spacing:0}
 
 /* page containers never scroll sideways (focus or scrollIntoView could shift them) */
 .views,.stack{overflow:clip!important}
-/* carousels: drag with a mouse on desktop; arrows on the booster shop row */
+/* carousels: drag with a mouse on desktop */
 .drag-x{cursor:grab}
 .drag-x.dragging{cursor:grabbing;scroll-snap-type:none!important;user-select:none}
 .drag-x.dragging *{pointer-events:none}
-.row-arrows{display:none;gap:6px}
-.row-arrows button{width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:var(--shadow);color:var(--plum);font-size:15px;font-weight:700;line-height:1}
-.row-arrows button:disabled{opacity:.35}
-@media (hover:hover) and (pointer:fine){.row-arrows{display:flex}.swipe-hint{display:none}}
 /* Star Points earned: rows, card line and the "+N" that rises off the chip */
 .sp-earn-row b{display:inline-flex;align-items:center;gap:5px;color:var(--crimson)}
 .sp-earn-row .coin{width:16px;height:16px}
@@ -832,8 +803,8 @@ h2{font-weight:600;letter-spacing:0}
 .curr .coin,.ef-chip .coin{filter:drop-shadow(0 1px 3px rgba(225,25,91,.35))!important}
 .h-top .sp-chip,.mp-bar .sp-chip{padding-left:7px}
 .sp-chip .coin{width:22px!important;height:22px!important}
-/* ================= Home shortcuts, booster deals, Gifts & Rewards ================= */
-#v-home .qlinks{grid-template-columns:repeat(3,1fr)}
+/* ================= Home shortcuts, gift row, booster deals, Rewards ================= */
+#v-home .qlinks{grid-template-columns:repeat(4,1fr)}
 .promo-h{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px!important}
 .promo-h b{font-size:15px}
 .promo-h .sub{font-size:11.5px}
@@ -853,11 +824,12 @@ h2{font-weight:600;letter-spacing:0}
 .promo-dots{display:flex;justify-content:center;gap:5px;margin-top:4px!important}
 .promo-dots i{width:6px;height:6px;border-radius:99px;background:#d9cfdc;transition:width .2s,background .2s}
 .promo-dots i.on{width:18px;background:var(--crimson)}
-/* Gifts & Rewards */
-.gtabs{grid-template-columns:1fr 1fr}
-.gtabs em:empty{display:none}
-.gpane[hidden]{display:none}
-#v-gifts .gift{margin-top:12px!important}
+/* Rewards: voucher-style free boosters */
+#v-community .gift{margin-top:12px!important}
+.home-gift{margin-top:16px!important;padding:12px 14px!important}
+.home-gift .gift-h{align-items:center}
+.gift-all{font-size:12px;font-weight:600;color:var(--crimson)}
+#v-rewards .rw-chips{margin-top:4px}
 .rw-chips{display:flex;gap:6px;margin:12px 0 10px;overflow-x:auto;scrollbar-width:none}
 .rw-chips button{flex:none;padding:6px 12px;border-radius:99px;background:#fff;font-size:12px;font-weight:600;color:var(--muted);box-shadow:0 1px 2px rgba(40,16,48,.06)}
 .rw-chips button.on{background:var(--plum);color:#fff}
@@ -884,13 +856,173 @@ h2{font-weight:600;letter-spacing:0}
 .rw-btn:disabled{opacity:.7}
 .rw.soon .rw-stub,.rw.locked .rw-stub{filter:saturate(.35) brightness(.95)}
 .rw.done .rw-f>span{color:var(--good);font-weight:600}
-.rw-link{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 14px;background:#fff;border-radius:14px;box-shadow:var(--shadow-1);text-align:left;color:var(--muted)}
-.rw-li{width:38px;height:38px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:18px;flex:none}
-.rw-lt{flex:1;display:flex;flex-direction:column;color:var(--ink)}
-.rw-lt b{font-size:14px}.rw-lt small{font-size:12px;color:var(--muted)}
 #shareLog{margin-top:8px;padding:6px 14px;border:0}
 #shareLog div{padding:7px 0;border-bottom:1px solid #f1edf3}
 #shareLog div:last-child{border-bottom:0}
+/* ================= My Boosters (what you own) and Buy Boosters (the shop) ================= */
+.run-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none;background:rgba(255,255,255,.2)}
+.inv-empty .btn{max-width:220px;margin-left:auto;margin-right:auto}
+.to-shop{margin-top:16px!important}
+#v-shop .promos{margin-top:0!important}
+.shop-sec{margin-top:18px}
+.shop-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.shop-h .run-ic{width:34px;height:34px;font-size:16px;background:linear-gradient(140deg,var(--c2),var(--c1));box-shadow:0 6px 12px -6px var(--c2)}
+.shop-h b{font-size:15px;display:block}
+.shop-h small{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px}
+.shop-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:10px 18px 6px;scroll-padding:0 18px;scrollbar-width:none}
+.shop-row::-webkit-scrollbar{display:none}
+.shop-row .sc{flex:none;width:128px;scroll-snap-align:start}
+.sc-v{font-size:10.5px;color:var(--muted);margin-top:2px}
+.sc{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;padding:14px 10px 10px;border-radius:14px;background:#fff;box-shadow:var(--shadow-1);transition:transform .15s}
+.sc:active{transform:scale(.97)}
+.sc.hot{box-shadow:0 0 0 1.5px var(--c1),var(--shadow-1)}
+.sc-tag{position:absolute;top:-9px;left:8px;font-size:9px;font-weight:700;color:#fff;background:var(--c1);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.sc-h{font-size:14px;font-weight:800}
+.sc-d{font-size:10.5px;color:var(--muted)}
+.sc-p{display:flex;align-items:center;gap:3px;font-size:16px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+.sc-p .coin{width:15px;height:15px}
+.sc-x{font-size:10px;font-weight:700;color:var(--good);min-height:13px}
+.sc-e{display:flex;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--crimson)}
+.sc-e .coin{width:11px;height:11px}
+.sc-cta{align-self:stretch;text-align:center;margin-top:8px;padding:7px 0;border-radius:9px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.sc.pts{background:linear-gradient(180deg,var(--gold-soft),#fff 60%);box-shadow:0 0 0 1.5px #f8d48a,var(--shadow-1)}
+.sc.pts .sc-tag{background:var(--orange)}
+.sc.pts .sc-p{color:var(--gold-ink)}
+.sc.pts .sc-cta{background:linear-gradient(135deg,#f37021,#e1195b)}
+.sc.pts .sc-x{color:var(--muted);font-weight:600}
+.sc-ic{font-size:18px;line-height:1}
+/* ================= Daily chest overlay (Duolingo style) ================= */
+.chestfx{position:absolute;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:28px 24px;overflow:hidden;background:radial-gradient(70% 45% at 50% 38%,rgba(251,184,35,.3),transparent 70%),var(--tri) right -40px top 70px/220px no-repeat,linear-gradient(170deg,#4a1240,#7b1f6e)}
+.chestfx[hidden]{display:none}
+.cf-stage{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;max-width:300px}
+.cf-stage[hidden]{display:none}
+.cf-prog{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:26px}
+.cf-bar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.cf-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#fbb823,#f37021);animation:cfFill 1s ease-out}
+@keyframes cfFill{from{width:66%}}
+.cf-prog span{font-size:12px;font-weight:700;opacity:.85}
+.cf-wrap{position:relative;width:160px;height:146px;margin-top:40px}
+.cf-chest{width:160px;height:146px;border:0;background:none;padding:0;cursor:pointer}
+.chestfx .chest{display:block;width:100%;height:100%;overflow:visible}
+.chestfx .chest .lid{transform-origin:6px 20px;transform-box:view-box;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.cf-chest.ready{animation:cfWiggle 1.6s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(251,184,35,.75))}
+.cf-chest.shake{animation:cfShake .6s ease-in-out;filter:drop-shadow(0 0 26px rgba(251,184,35,.95))}
+.cf-chest.open{filter:drop-shadow(0 0 30px rgba(251,184,35,.9))}
+.cf-chest.open .lid,.cf-day.ms.open .lid{transform:rotate(-22deg) translate(-3px,-5px)}
+@keyframes cfWiggle{0%,60%,100%{transform:none}66%{transform:rotate(-7deg) scale(1.05)}74%{transform:rotate(7deg) scale(1.05)}82%{transform:rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes cfShake{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-5deg)}40%{transform:translateX(6px) rotate(5deg)}60%{transform:translateX(-4px) rotate(-3deg)}80%{transform:translateX(4px) rotate(3deg)}}
+.cf-star{position:absolute;left:50%;top:38%;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translate(-50%,0) scale(.2);pointer-events:none}
+.cf-star{z-index:3}
+.cf-star .coin{width:86px;height:86px;filter:drop-shadow(0 0 16px rgba(255,225,140,.95))!important}
+.cf-star b{font-size:26px;font-weight:800;margin-top:2px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.cf-star.pop{animation:cfPop 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes cfPop{0%{opacity:0;transform:translate(-50%,12px) scale(.2)}55%{opacity:1;transform:translate(-50%,-132px) scale(1.15)}100%{opacity:1;transform:translate(-50%,-118px) scale(1)}}
+.chestfx h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.chestfx p{font-size:14px;line-height:1.45;opacity:.88;margin-top:6px;min-height:20px}
+.chestfx .btn{width:100%;max-width:260px;margin-top:22px}
+.chestfx .btn[hidden]{display:none}
+.chestfx .btn.ghost{margin-top:10px;background:rgba(255,255,255,.14);color:#fff}
+.cf-flame{position:relative;width:112px;height:130px}
+.cf-flame svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 24px rgba(243,112,33,.55))}
+.cf-flame b{position:absolute;left:0;right:0;bottom:24px;font-size:46px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(160,60,0,.45)}
+.cf-flame.bump{animation:pop .5s}
+.cf-days{display:flex;gap:6px;margin-top:20px}
+.cf-day{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);transition:background .4s}
+.cf-day.on{background:linear-gradient(160deg,#fbb823,#f37021);color:#fff}
+.cf-day.fill{animation:pop .5s}
+.cf-day.ms{width:38px;height:34px;border-radius:0;background:none}
+.cf-day.ms .chest{width:38px;height:34px}
+.cf-day.ms:not(.on){filter:grayscale(.5);opacity:.8}
+.cf-bonus{top:-10px;left:78%}
+.cf-bonus .coin{width:62px;height:62px}
+.cf-bonus b{font-size:22px}
+.cf-bonus.pop{animation:cfPop2 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes cfPop2{0%{opacity:0;transform:translate(-50%,120px) scale(.2)}60%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.cf-note{margin-top:14px;font-size:12.5px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);line-height:1.4}
+.cf-note[hidden]{display:none}
+.chestfx .confetti{z-index:0}
+.h-earn i{font-style:normal}
+@media (prefers-reduced-motion: reduce){.cf-chest.ready,.cf-bar i{animation:none}}
+/* ================= Gift a friend ================= */
+.gf-hero{position:relative;overflow:hidden;margin-top:12px;padding:14px 16px;border-radius:18px;color:#fff;display:flex;flex-direction:column;background:var(--tri) right -30px bottom -40px/150px no-repeat,linear-gradient(130deg,#7a1268,#e1195b 70%,#f37021)}
+.gf-hero small{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.gf-hero>b{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.gf-hero>span:not(.gf-art){font-size:12px;opacity:.88}
+.gf-art{position:absolute;right:12px;top:6px;font-size:52px;transform:rotate(12deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.gf-stats{display:flex;gap:8px;margin-top:12px}
+.gf-stats span{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:7px 8px;font-size:11px;display:flex;flex-direction:column;opacity:.95}
+.gf-stats b{font-size:17px;font-weight:800;line-height:1.1}
+.gf-search{display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 12px;height:44px;background:#fff;border-radius:14px;box-shadow:var(--shadow-1);color:var(--muted)}
+.gf-search svg{width:18px;height:18px;flex:none}
+.gf-search input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:14px;color:var(--ink)}
+.gf-search input::-webkit-search-cancel-button{display:none}
+.gf-search button{width:24px;height:24px;border-radius:50%;background:#efe9f1;color:var(--muted);font-size:15px;line-height:1}
+.gf-search:focus-within{box-shadow:0 0 0 2px var(--crimson),var(--shadow-1)}
+#gfRecent[hidden]{display:none}
+#cp-gift .gift{margin-top:0!important;padding:12px 10px!important}
+.gf-list{padding:2px 12px!important}
+.gf-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1edf3}
+.gf-row:last-child{border-bottom:0}
+.gf-av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.gf-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.gf-m b{font-size:14px}
+.gf-m small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gf-m .gf-last{color:var(--plum);font-weight:500}
+.gf-go{flex:none;min-height:32px;padding:0 12px;border-radius:10px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--plum)}
+.gf-none{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 4px;text-align:center}
+.gf-none b{font-size:13.5px}.gf-none small{font-size:12px;color:var(--muted)}
+.gf-none .btn{min-height:40px;font-size:13px;max-width:240px}
+.gf-ask{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;text-align:left;background:linear-gradient(120deg,#fff6dc,#ffeadf);box-shadow:inset 0 0 0 1px #f8d48a;color:var(--muted)}
+.gf-ask-ic{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.gf-ask>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.gf-ask b{font-size:14px;color:var(--ink)}.gf-ask small{font-size:12px}
+.gf-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#ece6ee;margin-top:8px}
+.gf-seg button{min-height:32px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.gf-seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(40,16,48,.12)}
+.gf-hist{margin-top:8px!important;padding:4px 12px!important}
+.gf-h-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f1edf3}
+.gf-h-row:last-child{border-bottom:0}
+.gf-h-row .gf-av{width:32px;height:32px;font-size:12px}
+.gf-h-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.gf-h-m b{font-size:13px;font-weight:600}
+.gf-h-m small{font-size:11.5px;color:var(--muted)}
+.gf-thx{flex:none;min-height:30px;padding:0 10px;border-radius:9px;font-size:11.5px;font-weight:700;background:#fff0f5;color:var(--crimson)}
+.gf-thx:disabled{opacity:.6}
+.gift-ask{flex-wrap:wrap;row-gap:12px;margin-top:14px}
+/* ================= 4G phones, notifications, free-booster prompts ================= */
+.bact.locked small{color:#9a93a0!important;filter:grayscale(1)} /* only the 5G-phone label goes grey */
+.inv-go.locked{background:#d9d3dc!important;color:#6f6577!important}
+.no5g-note{display:flex;gap:10px;align-items:flex-start;margin-top:10px!important;padding:10px 12px;border-radius:14px;background:#fff6e8;box-shadow:inset 0 0 0 1px #f8d9a8;font-size:12.5px;color:var(--muted);line-height:1.4}
+.no5g-note[hidden]{display:none}
+.no5g-note b{display:block;color:var(--ink);font-size:13px}
+.n5{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px}
+.n5-ph{position:relative;font-size:40px;line-height:1;filter:grayscale(1);opacity:.6}
+.n5-ph.on{filter:none;opacity:1}
+.n5-ph b{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:11px;font-weight:800;color:#fff;background:#6f6577;border-radius:5px;margin:0 8px}
+.n5-ph.on b{background:var(--crimson)}
+.n5-ar{font-size:22px;color:var(--muted)}
+.n5-warn{margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff6e8;color:#a35400;font-size:12.5px;font-weight:600}
+.claim-bnr{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px!important;padding:12px 14px;border-radius:16px;text-align:left;color:#fff;background:var(--tri) right -30px center/120px no-repeat,linear-gradient(120deg,#7a1268,#e1195b);box-shadow:0 10px 22px -14px #e1195b;animation:cbGlow 2.6s ease-in-out infinite}
+.claim-bnr[hidden]{display:none}
+.cb-ic{font-size:26px;flex:none}
+.claim-bnr>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.claim-bnr b{font-size:14px}.claim-bnr small{font-size:11.5px;opacity:.85}
+.cb-go{flex:none;background:#fff;color:var(--crimson);font-weight:800;font-size:12px;padding:7px 14px;border-radius:10px}
+@keyframes cbGlow{0%,100%{box-shadow:0 10px 22px -14px #e1195b}50%{box-shadow:0 10px 26px -8px #f37021}}
+.h-new.claim{left:50%;right:auto;transform:translateX(-50%);top:-9px;white-space:nowrap;background:linear-gradient(120deg,#f37021,#e1195b);color:#fff;border-radius:99px;padding:3px 8px;box-shadow:0 4px 10px -4px rgba(225,25,91,.6);animation:earnGlow 2.4s ease-in-out infinite}
+.h-bell::after{display:none}
+.h-bell.has::after{display:none}
+.h-bell-n{position:absolute;top:4px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e1195b;color:#fff;font:700 10px/18px Poppins,system-ui,sans-serif;font-style:normal;border:2px solid #fff}
+.h-bell-n[hidden]{display:none}
+.nt-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.nt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:#f7f3f8;position:relative}
+.nt.new{background:color-mix(in srgb,var(--c1) 10%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c1) 35%,#fff)}
+.nt.new::before{content:"";position:absolute;left:5px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--crimson)}
+.nt-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none;background:#fff}
+.nt-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.nt-m b{font-size:13.5px;line-height:1.3}.nt-m small{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.nt-t{font-size:11px;color:var(--muted);flex:none}
+@media (prefers-reduced-motion: reduce){.claim-bnr,.h-new.claim{animation:none}}
 /* keyboard focus is visible but quiet */
 .phone button:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
 </style>
@@ -900,9 +1032,9 @@ h2{font-weight:600;letter-spacing:0}
   <aside class="side">
     <span class="tag">Concept prototype</span>
     <h1>5G boosters you can earn, buy, use and share.</h1>
-    <p class="lede">Pick the 5G you need: Scroll for social, Clutch for games, Binge for streaming. Spend Dialog Star Points on them (1 point = Rs 1), collect free ones at 5G Arenas, or buy bigger ones. Earn more Star Points from Daily Puzzles in Games. Run the loop on the phone and time it. The goal is under a minute.</p>
+    <p class="lede">Pick the 5G you need: Scroll for social, Clutch for games, Binge for streaming. Spend Dialog Star Points on them (1 point = Rs 1), claim free ones in Rewards, or buy bigger ones. Earn more Star Points from Daily Puzzles in Games. Run the loop on the phone and time it. The goal is under a minute.</p>
     <div class="steps">
-      <div class="step" id="s-claim"><div class="n">1</div><div><b>Claim</b><span>Collect a free booster in Gifts &amp; Rewards</span></div></div>
+      <div class="step" id="s-claim"><div class="n">1</div><div><b>Claim</b><span>Collect a free booster in Rewards</span></div></div>
       <div class="step" id="s-boost"><div class="n">2</div><div><b>Boost</b><span>Activate a booster and jump to 5G</span></div></div>
       <div class="step" id="s-buy"><div class="n">3</div><div><b>Buy</b><span>Buy a booster deal and earn Star Points</span></div></div>
       <div class="step" id="s-share"><div class="n">4</div><div><b>Gift</b><span>Send a booster to Amma</span></div></div>
@@ -914,6 +1046,8 @@ h2{font-weight:600;letter-spacing:0}
       <div><b>Booster</b><button data-pv="none" class="on">None</button><button data-pv="scroll">Scroll</button><button data-pv="clutch">Clutch</button><button data-pv="binge">Binge</button><button data-pv="all">All 3</button></div>
       <div><b>Puzzles</b><button data-pz="live" class="on">Live</button><button data-pz="0">To do</button><button data-pz="3">Done</button></div>
       <div><b>Points</b><button data-sp="normal" class="on">Default</button><button data-sp="low">Below 100</button><button data-sp="near">Near cap</button><button data-sp="cap">Cap hit</button></div>
+      <div><b>Phone</b><button data-ph="5g" class="on">5G phone</button><button data-ph="4g">4G phone</button></div>
+      <div><b>Games</b><button data-ps="classic" class="on">Classic</button><button data-ps="sponsored">Sponsored</button></div>
       <div><b>Reward</b><button data-sd="random" class="on">Random</button><button data-sd="Lucky">Lucky</button><button data-sd="Jackpot">Jackpot</button><button data-sd="streak">Streak day 6</button></div>
     </div>
   </aside>
@@ -923,6 +1057,28 @@ h2{font-weight:600;letter-spacing:0}
     <div class="status"><span>9:41</span><span class="net"><span class="badge" id="netBadge">4G</span>▮▮▮▯ 82%</span></div>
     <div class="toast" id="toast"></div>
     <div class="celebrate" id="celebrate" hidden><div class="confetti" id="confetti"></div><div class="cel-emoji" id="celEmoji">🏏</div><div class="cel-title" id="celTitle"></div><div class="cel-sub" id="celSub"></div><div class="cel-note" id="celNote" hidden></div><button class="btn" id="celOk">Brilliant</button><button class="btn ghost cel-alt" id="celAlt" hidden>Spend Star Points on a 5G booster</button></div>
+    <!-- daily chest: tap to open, a Star Point pops out, then the streak (Duolingo style) -->
+    <div class="chestfx" id="chestfx" hidden role="dialog" aria-modal="true" aria-label="Daily Puzzles chest">
+      <div class="confetti" id="cfConfetti"></div>
+      <div class="cf-stage" id="cfStage1">
+        <div class="cf-prog"><div class="cf-bar"><i></i></div><span>3/3</span></div>
+        <div class="cf-wrap"><button class="cf-chest" id="cfChest" aria-label="Open the chest"><svg class="chest" viewBox="0 0 48 44" aria-hidden="true"><ellipse cx="24" cy="41" rx="18" ry="2.5" fill="rgba(0,0,0,.18)"/><rect x="5" y="19" width="38" height="21" rx="3" fill="#7a1268"/><rect x="5" y="25" width="38" height="3" fill="#5c0d4f" opacity=".5"/><rect x="21" y="19" width="6" height="21" fill="#fbb823"/><g class="lid"><path d="M5 20 Q5 7 24 7 Q43 7 43 20Z" fill="#a3247f"/><rect x="5" y="17" width="38" height="4" fill="#fbb823"/><rect x="21" y="7.5" width="6" height="12" fill="#fbb823"/></g><rect x="19.5" y="20" width="9" height="9" rx="2" fill="#fff6d6" stroke="#c98a00" stroke-width="1.2"/><circle cx="24" cy="24" r="1.4" fill="#c98a00"/></svg></button>
+          <div class="cf-star" id="cfStar"><span class="coin"></span><b id="cfPts">+1</b></div></div>
+        <h2 id="cfTitle">All 3 solved!</h2>
+        <p id="cfSub">Tap the chest to open it</p>
+        <button class="btn" id="cfNext" hidden>Continue</button>
+      </div>
+      <div class="cf-stage" id="cfStage2" hidden>
+        <div class="cf-flame" id="cfFlame"><svg viewBox="0 0 24 28" aria-hidden="true"><defs><linearGradient id="cfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbb823"/><stop offset="1" stop-color="#f37021"/></linearGradient></defs><path d="M12 1c1 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 4 3 4-1-4-1-8 1-12z" fill="url(#cfg)"/></svg><b id="cfN">1</b></div>
+        <div class="cf-days" id="cfDays"></div>
+        <div class="cf-star cf-bonus" id="cfBonus"><span class="coin"></span><b id="cfBPts">+5</b></div>
+        <h2 id="cfSTitle">1 day streak!</h2>
+        <p id="cfSSub">Solve all 3 tomorrow to keep it going</p>
+        <div class="cf-note" id="cfNote" hidden></div>
+        <button class="btn" id="cfDone">Continue</button>
+        <button class="btn ghost" id="cfSpend" hidden>Spend Star Points on a 5G booster</button>
+      </div>
+    </div>
     <div class="splash" id="splash" hidden><span class="coin sp-coin"></span><div class="sp-name">5G BOOSTERS</div><div class="sp-line">Earn it.<br>Boost it.<br>Share it.</div><div class="sp-sub">Earn it · Spend it · Share it · Save it</div><div class="sp-tap">Tap to start</div></div>
     <div class="sheet" id="sheet" hidden><div class="sh-bg" id="shBg"></div><div class="sh-p" role="dialog" aria-modal="true"><div class="sh-grab"></div><div id="shBody"></div><div class="sh-acts" id="shActs"></div></div></div>
     <div class="stack" id="stack">
@@ -932,7 +1088,7 @@ h2{font-weight:600;letter-spacing:0}
         <div class="h-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
         <div class="h-acc"><b>Personal <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></b><small>Connected</small></div>
         <button class="curr sp-chip" data-wallet aria-label="Star Points balance"><span class="coin"></span><b class="balv">168</b></button>
-        <button class="h-bell" data-hx="Notifications" aria-label="Notifications"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 20a2 2 0 0 0 4 0"/></svg></button>
+        <button class="h-bell" id="hBell" aria-label="Notifications"><em class="h-bell-n" id="hBellN" hidden></em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 20a2 2 0 0 0 4 0"/></svg></button>
       </div>
       <div class="h-body">
         <div class="h-tiles">
@@ -940,10 +1096,10 @@ h2{font-weight:600;letter-spacing:0}
           <button class="h-tile" data-hx="Buy connection"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy connection</button>
           <button class="h-tile" data-hx="Dialog Pay"><span class="h-ic h-pay">Pay</span>Dialog Pay</button>
           <button class="h-tile" data-hx="MissionX"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9.5 17h5v4h-5z"/></svg></span>MissionX</button>
-          <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffd36b"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
+          <button class="h-tile boost" id="hBoost" aria-label="Open 5G Boosters"><span class="h-new" id="hBoostTag">New</span><span class="h-ic"><svg viewBox="0 0 24 24" fill="#ffd36b"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>5G Boosters</button>
           <button class="h-tile" data-hx="MyOffers"><span class="h-dot"></span><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21.5l-2.3-1.7-2.8.2-.9-2.7-2.3-1.6.9-2.7-.9-2.7 2.3-1.6.9-2.7 2.8.2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.7" cy="9.7" r=".9" fill="currentColor"/><circle cx="14.3" cy="14.3" r=".9" fill="currentColor"/></svg></span>MyOffers</button>
           <button class="h-tile" data-hx="My QR"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM18 14h2.5M14 18v2.5"/></svg></span>My QR</button>
-          <button class="h-tile" id="hGames" aria-label="Open Games"><em class="h-cnt" id="hGamesBadge" hidden></em><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 4a2.3 2.3 0 0 1-4 1.1L14.8 16H9.2l-1.6 1.6a2.3 2.3 0 0 1-4-1.1l-.6-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Games</button>
+          <button class="h-tile" id="hGames" aria-label="Open Games"><em class="h-earn" id="hGamesBadge" hidden></em><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4.5l-.6 4a2.3 2.3 0 0 1-4 1.1L14.8 16H9.2l-1.6 1.6a2.3 2.3 0 0 1-4-1.1l-.6-4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Games</button>
           <button class="h-tile" data-hx="Dialog Play"><span class="h-ic"><svg viewBox="0 0 24 24"><defs><linearGradient id="hpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1195b"/><stop offset="1" stop-color="#7a1268"/></linearGradient></defs><path d="M7 4.5v15l12-7.5z" fill="url(#hpg)"/></svg></span>Dialog Play</button>
           <button class="h-tile" data-hx="Other services"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg></span>Other</button>
           <button class="h-tile" data-hx="Dialog TV"><span class="h-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Dialog TV</button>
@@ -971,6 +1127,9 @@ h2{font-weight:600;letter-spacing:0}
           <button class="langbtn" id="lang" aria-label="Change language">EN</button>
         </div>
 
+        <button class="claim-bnr" id="claimBnr" data-go="rewards" hidden></button>
+        <div class="no5g-note" id="no5gNote" hidden><span>📵</span><span><b>Your phone is 4G only</b>You can still claim, buy and gift boosters. They switch on with a 5G phone.</span></div>
+
         <!-- booster status + one activate button per booster -->
         <div class="bz">
           <div class="bind none" id="bind" role="status" aria-live="polite"></div>
@@ -979,8 +1138,15 @@ h2{font-weight:600;letter-spacing:0}
 
         <div class="qlinks">
           <button data-go="boost"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>My Boosters</button>
-          <button data-boost="" data-to="buy"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy Boosters</button>
-          <button data-go="gifts"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/></svg><em class="ql-badge" id="rwBadge" hidden></em></span>Gifts &amp; Rewards</button>
+          <button data-go="shop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span>Buy Boosters</button>
+          <button data-go="rewards"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5S10.8 4 8.3 4a2.2 2.2 0 0 0 0 4.5H12M12 8.5S13.2 4 15.7 4a2.2 2.2 0 0 1 0 4.5H12"/></svg><em class="ql-badge" id="rwBadge" hidden></em></span>Rewards</button>
+          <button data-go="community"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.5a5 5 0 0 1 6.5 4.8"/></svg></span>Community</button>
+        </div>
+
+        <!-- gift a friend: tap someone to send a booster; See all opens Community -->
+        <div class="card gift home-gift">
+          <div class="gift-h"><b>Gift a friend</b><button class="gift-all" data-go="community" data-cto="gift">See all ›</button></div>
+          <div class="ppl"></div>
         </div>
 
         <!-- booster deals: swipeable promo banners, each opens its checkout -->
@@ -989,38 +1155,27 @@ h2{font-weight:600;letter-spacing:0}
         <div class="promo-dots" id="promoDots"></div>
       </section>
 
-      <!-- GIFTS & REWARDS: claim free boosters (voucher style) + gift boosters to friends -->
-      <section class="view" id="v-gifts">
-        <div class="bs-head"><div class="btabs gtabs" id="gtabs" role="tablist"><button role="tab" data-gt="claim" class="on">✨ Rewards<em id="gtN"></em></button><button role="tab" data-gt="gift">🎁 Gift a friend</button></div></div>
-
-        <div class="gpane" id="gp-claim">
-          <div class="rw-chips" id="rwChips"><button data-rf="all" class="on">All</button><button data-rf="dialog">From Dialog</button><button data-rf="campaign">Campaigns</button></div>
-          <div class="rw-list" id="rwList"></div>
-          <div class="sec-h"><b>More free boosters</b></div>
-          <button class="rw-link" data-go="community" data-cto="arenas"><span class="rw-li">📍</span><span class="rw-lt"><b>5G Arenas</b><small>Check in at an Arena to collect a free booster</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
-          <button class="rw-link" data-go="community" data-cto="match"><span class="rw-li">🏏</span><span class="rw-lt"><b>Match Day</b><small>Hit the fan goal together for +1 GB of 5G</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
-        </div>
-
-        <div class="gpane" id="gp-gift" hidden>
-          <div class="card gift">
-            <div class="gift-h"><b>Gift a booster</b><span class="sub">Lands instantly</span></div>
-            <div class="ppl" id="ppl"></div>
-          </div>
-          <p class="sub" style="margin:10px 2px 0">Pick someone, then choose a booster from your inventory. They get it with the same expiry date.</p>
-          <div class="sec-h"><b>Sent</b></div>
-          <div class="card share-log" id="shareLog"></div>
-        </div>
+      <!-- REWARDS: free boosters from Dialog and campaigns, claimed like vouchers -->
+      <section class="view" id="v-rewards">
+        <div class="rw-chips" id="rwChips"><button data-rf="all" class="on">All</button><button data-rf="dialog">From Dialog</button><button data-rf="campaign">Campaigns</button></div>
+        <div class="rw-list" id="rwList"></div>
       </section>
 
-      <!-- BOOSTERS: inventory + buy -->
+      <!-- MY BOOSTERS: what you own, across all three types -->
       <section class="view" id="v-boost">
         <div class="bs-head"><div class="btabs" id="btabs" role="tablist"></div></div>
         <div class="bhero" id="bhero"></div>
         <div class="sec-h"><b>Your inventory</b><span class="sub" id="invCount"></span></div>
         <div id="inv"></div>
-        <div class="sec-h" id="buyH"><b id="buyTitle">Get more</b><span class="sub swipe-hint">swipe →</span><span class="row-arrows"><button data-row="-1" aria-label="Previous boosters">‹</button><button data-row="1" aria-label="More boosters">›</button></span></div>
-        <div class="buyrow" id="buyrow"></div>
-        <p class="bs-note">1-hour boosters come only from Dialog gifts and campaigns. Boosters from gifts, campaigns and Star Points last <b>7 days</b>. Boosters bought with cash last <b>30 days</b>. Prices exclude taxes.</p>
+        <button class="shoplink to-shop" id="toShop"></button>
+      </section>
+
+      <!-- BUY BOOSTERS: the shop. Deals, every type and size side by side, then the Star Points option -->
+      <section class="view" id="v-shop">
+        <div class="promos" id="shopPromos"></div>
+        <div class="promo-dots" id="shopDots"></div>
+        <div id="shopList"></div>
+        <p class="bs-note">Boosters bought with cash go on your Dialog bill, last <b>30 days</b> and earn 1 Star Point per Rs 100. Star Points boosters last <b>7 days</b>; 100 points always stay in your account. 1-hour boosters come only from Dialog gifts and campaigns. Prices exclude taxes.</p>
       </section>
 
       <!-- DIA -->
@@ -1038,41 +1193,35 @@ h2{font-weight:600;letter-spacing:0}
         </div>
       </section>
 
-      <!-- COMMUNITY: 5G Arenas + Match Day -->
+      <!-- COMMUNITY: gift a friend + Match Day -->
       <section class="view" id="v-community">
-        <div class="bs-head"><div class="btabs ctabs" id="ctabs" role="tablist"><button role="tab" data-ct="arenas" class="on">📍 5G Arenas</button><button role="tab" data-ct="match">🏏 Match Day</button></div></div>
+        <div class="bs-head"><div class="btabs ctabs" id="ctabs" role="tablist"><button role="tab" data-ct="gift" class="on">🎁 Gift a friend</button><button role="tab" data-ct="match">🏏 Match Day</button></div></div>
 
-        <div class="cpane" id="cp-arenas">
-          <p class="sub" style="margin-top:12px">Check in at a 5G Arena to collect a free booster. Every Arena drops a different one.</p>
-          <div class="map">
-            <svg viewBox="0 0 340 300" id="mapSvg">
-              <rect width="340" height="300" fill="var(--card)"/>
-              <path d="M0 0h40c10 60 30 120 10 180s-20 90-10 120H0z" fill="var(--accent-soft)" opacity=".9"/>
-              <text x="12" y="150" font-size="10" fill="var(--muted)" transform="rotate(-90 12 150)">Indian Ocean</text>
-              <path d="M44 0c10 60 30 120 10 180s-20 90-10 120" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/>
-              <g stroke="var(--line)" stroke-width="6" fill="none" stroke-linecap="round">
-                <path d="M50 40 C120 60 200 50 330 30"/><path d="M60 140 C150 130 230 160 330 150"/><path d="M70 250 C150 240 240 260 330 270"/>
-                <path d="M120 0 C130 100 110 200 130 300"/><path d="M240 0 C230 100 260 200 240 300"/>
-              </g>
-              <path d="M146 112q22-16 46-5q18 9 5 23q-17 13-41 5q-20-8-10-23z" fill="var(--accent-soft)"/>
-              <text x="170" y="124" font-size="9" fill="var(--muted)" text-anchor="middle">Beira Lake</text>
-              <g transform="translate(262 112)"><path d="M0 -40 1.6 -6h-3.2z" fill="var(--muted)"/><ellipse cy="-24" rx="7" ry="4" fill="#d16ba5"/><path d="M-5 -24q5-9 10 0" fill="#e58cc0"/><rect x="-4" y="-6" width="8" height="10" rx="2" fill="var(--muted)"/><text y="16" font-size="9" text-anchor="middle" fill="var(--muted)">Lotus Tower</text></g>
-              <g class="zone" data-z="Galle Face Green" data-d="40 m away" data-near="1" data-bt="scroll" data-tier="m30" transform="translate(82 92)"><circle class="pulse" r="34" fill="#d6247f" opacity=".3"/><circle r="26" fill="#d6247f" opacity=".18"/><circle r="7" fill="#d6247f"/><text y="44" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Galle Face</text></g>
-              <g class="zone" data-z="Colombo Fort" data-d="1.2 km away" data-bt="clutch" data-tier="m30" transform="translate(178 58)"><circle r="22" fill="#2a8fe0" opacity=".15"/><circle r="6" fill="#2a8fe0"/><text y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Fort</text></g>
-              <g class="zone" data-z="Racecourse Grounds" data-d="2.4 km away" data-bt="binge" data-tier="h1" data-feat="1" transform="translate(196 172)"><circle r="22" fill="#f7941e" opacity=".18"/><circle r="6" fill="#f7941e"/><text y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Racecourse ★</text></g>
-              <g class="zone" data-z="Nugegoda Junction" data-d="6.8 km away" data-bt="clutch" data-tier="m30" transform="translate(286 236)"><circle r="22" fill="#2a8fe0" opacity=".15"/><circle r="6" fill="#2a8fe0"/><text y="36" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Nugegoda</text></g>
-              <g transform="translate(104 118)"><circle r="9" fill="#fff" stroke="var(--gold)" stroke-width="3"/><circle r="3.5" fill="var(--gold)"/></g>
-            </svg>
+        <div class="cpane" id="cp-gift">
+          <!-- this month at a glance -->
+          <div class="gf-hero">
+            <span class="gf-art">🎁</span>
+            <small>This month</small>
+            <b id="gfCount">0 boosters gifted</b>
+            <span id="gfTop"></span>
+            <div class="gf-stats"><span><b id="gfSent">0</b>sent</span><span><b id="gfRecv">0</b>received</span><span><b id="gfPpl">0</b>people</span></div>
           </div>
-          <div class="card" id="arenaCard">
-            <div class="row"><div><b id="zName">Galle Face Green</b><div class="sub" id="zDist">40 m away · 312 people checked in today</div></div><span class="pill good" id="zPill">In range</span></div>
-            <div class="az-reward" id="zReward"></div>
-            <button class="btn" id="checkinBtn">Check in</button>
+
+          <label class="gf-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input id="gfQ" type="search" placeholder="Search name or number" autocomplete="off" aria-label="Search contacts"><button type="button" id="gfClr" aria-label="Clear search" hidden>×</button></label>
+
+          <div id="gfRecent">
+            <div class="sec-h"><b>Recent</b><span class="sub">Lands instantly</span></div>
+            <div class="card gift"><div class="ppl"></div></div>
           </div>
-          <div class="stat">
-            <div class="card"><b>32%</b><span>of the island on 5G today</span></div>
-            <div class="card"><b id="arenaCount">146</b><span>Arenas live nationwide</span></div>
-          </div>
+
+          <div class="sec-h"><b id="gfListH">All contacts</b><span class="sub" id="gfN"></span></div>
+          <div class="card gf-list" id="gfList"></div>
+
+          <button class="gf-ask" id="gfAsk"><span class="gf-ask-ic">🙏</span><span><b>Running low on 5G?</b><small>Ask a friend to gift you a booster</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg></button>
+
+          <div class="sec-h"><b>Gift history</b></div>
+          <div class="gf-seg" id="gfSeg"><button data-gh="sent" class="on">Sent</button><button data-gh="recv">Received</button></div>
+          <div class="card gf-hist" id="shareLog"></div>
         </div>
 
         <div class="cpane" id="cp-match" hidden>
@@ -1100,8 +1249,7 @@ h2{font-weight:600;letter-spacing:0}
       </section>
       <!-- GAMES mini program: Daily Puzzles, rewards paid in Dialog Star Points -->
       <section class="view" id="v-play">
-        <div class="sp-pz" id="spPz" role="status" aria-live="polite"></div>
-        <div class="play-frame"><iframe id="playFrame" title="Daily Puzzles" loading="lazy"></iframe></div>
+                <div class="play-frame"><iframe id="playFrame" title="Daily Puzzles" loading="lazy"></iframe></div>
       </section>
     </div>
 
@@ -1143,7 +1291,8 @@ h2{font-weight:600;letter-spacing:0}
     const nv=$('#v-'+v),ov=$('#v-'+cur),D=340;
     document.querySelectorAll('.views .view').forEach(x=>{if(x!==nv&&x!==ov)x.classList.remove('active','behind','leaving')});
     if(!nv)return;
-    if(v==='boost'&&typeof renderBoost==='function')renderBoost(); // fill My boosters however it is reached
+    if(v==='boost'&&typeof renderBoost==='function')renderBoost(); // fill My Boosters however it is reached
+    if(v==='shop'&&typeof renderShop==='function')renderShop();
     if(mode==='reset'||nv===ov||!ov){
       document.querySelectorAll('.views .view').forEach(x=>{x.classList.remove('behind','leaving');x.classList.toggle('active',x===nv)});
       nv.scrollTop=0;
@@ -1164,7 +1313,7 @@ h2{font-weight:600;letter-spacing:0}
     $('#mpTitle').textContent=S.app==='games'?'Games':(TITLES[v]||'5G Boosters'); S.view=v;
     if(v==='home'&&typeof renderPz==='function')renderPz();
   }
-  const TITLES={home:'5G Boosters',boost:'My boosters',gifts:'Gifts & Rewards',dia:'Ask DIA',community:'Community',play:'Daily Puzzles'};
+  const TITLES={home:'5G Boosters',boost:'My Boosters',shop:'Buy Boosters',rewards:'Rewards',dia:'Ask DIA',community:'Community',play:'Daily Puzzles'};
   document.addEventListener('click',e=>{
     const g=e.target.closest('[data-go]'); if(g){startClock(); go(g.dataset.go)}
     if(e.target.closest('[data-wallet]')){openWallet();return}
@@ -1238,7 +1387,7 @@ h2{font-weight:600;letter-spacing:0}
       </div>
       <div class="wl-h">Recent activity</div>
       <div class="sh-rows wl-rows">${S.ledger.slice(0,5).map(([l,a])=>`<div><span>${l}</span><b class="${a>0?'plus':'minus'}">${a>0?'+':'−'}${fmt(Math.abs(a))}</b></div>`).join('')}</div>`,
-      [['Spend on a 5G booster',()=>openBoost(S.bt,'buy')],['Earn more in Games',openGames,'ghost']]);
+      [['Spend on a 5G booster',()=>openBoost(S.bt,'points')],['Earn more in Games',openGames,'ghost']]);
   }
   let toastT; function toast(msg){const t=$('#toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
@@ -1278,7 +1427,7 @@ h2{font-weight:600;letter-spacing:0}
   S.inv=[mk('scroll','m30','gift',5,'Welcome to 5G'),mk('scroll','h1','campaign',6,'Big Match Week'),
     mk('clutch','m30','coins',3),mk('clutch','h3','paid',24),
     mk('binge','m30','coins',6),mk('binge','m30','coins',6),mk('binge','h1','gift',2,'Loyalty thank-you'),mk('binge','h6','paid',18)];
-  S.act={}; S.bt='binge'; S.sent=[]; // running boosters by type
+  S.act={}; S.bt='binge'; S.sent=[]; S.has5G=true; S.sponsor=false; // running boosters by type; phone; sponsored puzzles
 
   const clock=sec=>{sec=Math.max(0,Math.ceil(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
   const mbTxt=mb=>mb>=1000?(Math.round(mb/102.4)/10)+' GB':Math.max(0,Math.round(mb))+' MB';
@@ -1300,8 +1449,9 @@ h2{font-weight:600;letter-spacing:0}
     const el=$('#bind'),on=running();
     if(!on.length){
       el.className='bind none';el.style.cssText='';delete el.dataset.lane;
-      el.innerHTML=`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>
-        <div class="bi-ready"><b>${count()} boosters</b> ready to use<div class="bi-dots">${Object.keys(BT).map(k=>`<span style="${tc(k)}">${BT[k].ic} ${count(k)}</span>`).join('')}</div></div>`;
+      el.innerHTML=S.has5G?`<div class="bi-lbl">No booster active</div><div class="bi-4g">4G<small>standard</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">Busy cells may buffer</div>
+        <div class="bi-ready"><b>${count()} boosters</b> ready to use`:`<div class="bi-lbl">4G phone</div><div class="bi-4g">4G<small>only</small></div><div class="bi-s" style="opacity:1;color:var(--muted)">5G boosters need a 5G phone</div>
+        <div class="bi-ready"><b>${count()} boosters</b> saved for 5G<div class="bi-dots">${Object.keys(BT).map(k=>`<span style="${tc(k)}">${BT[k].ic} ${count(k)}</span>`).join('')}</div></div>`;
       return;
     }
     if(on.length===1){
@@ -1330,16 +1480,23 @@ h2{font-weight:600;letter-spacing:0}
     }
   }
   function renderActs(){
-    $('#bacts').innerHTML=Object.keys(BT).map(k=>{const on=!!S.act[k];return `<button class="bact${on?' on':''}" data-boost="${k}" style="${tc(k)}"><span class="ba-ic">${BT[k].ic}</span><span class="ba-l"><small>${on?'Active now':'Activate'}</small><b>${BT[k].name}</b></span><em class="ba-n">${count(k)||''}</em></button>`}).join('');
+    $('#bacts').innerHTML=Object.keys(BT).map(k=>{const on=!!S.act[k];return `<button class="bact${on?' on':''}${S.has5G?'':' locked'}" data-boost="${k}" style="${tc(k)}"><span class="ba-ic">${BT[k].ic}</span><span class="ba-l"><small>${on?'Active now':S.has5G?'Activate':'🔒 5G phone'}</small><b>${BT[k].name}</b></span><em class="ba-n">${count(k)||''}</em></button>`}).join('');
   }
   // tapping the card (or one of its rows) opens that booster's page
   $('#bind').onclick=e=>{const l=e.target.closest('[data-lane]');openBoost(l?l.dataset.lane:(running()[0]||S.bt))};
 
   // ---- booster screen
+  // My Boosters = what you own, one type at a time under its banner; Buy Boosters = the shop.
+  // to: 'buy' jumps to that type in the shop, 'points' also slides its row to the Star Points option.
   function openBoost(t,to){
     if(S.app!=='boosters'||!mini.classList.contains('on'))openMini('home'); // from Games or MyDialog home: hop into 5G Boosters
-    if(t&&BT[t])S.bt=t; renderBoost(); go('boost');
-    if(to==='buy')setTimeout(()=>$('#buyH').scrollIntoView({behavior:'smooth',block:'start'}),60);
+    if(t&&BT[t])S.bt=t;
+    if(to==='buy'||to==='points'){
+      go('shop');
+      setTimeout(()=>{const v=$('#v-shop'),el=$('#shop-'+S.bt);if(!el)return;v.scrollTo({top:el.offsetTop-10,behavior:'smooth'});if(to==='points'){const r=el.querySelector('.shop-row');r.scrollTo({left:r.scrollWidth,behavior:'smooth'})}},80);
+      return;
+    }
+    go('boost');
   }
   function renderBoost(){
     const t=S.bt,b=BT[t],a=S.act[t],others=running().filter(k=>k!==t);
@@ -1348,20 +1505,32 @@ h2{font-weight:600;letter-spacing:0}
     let stat;
     if(a) stat=`<div class="bh-stat on"><b data-k="time" data-t="${t}"></b><span>left</span><div class="bi-bar"><i data-k="bar" data-t="${t}"></i></div><b data-k="mb" data-t="${t}" style="font-size:13px"></b></div>`;
     else if(others.length) stat=`<div class="bh-stat">${others.map(k=>BT[k].ic).join('')}&nbsp;Your ${others.map(k=>BT[k].name).join(' and ')} keep${others.length>1?'':'s'} running. Activate this one and they run side by side.</div>`;
-    else stat=`<div class="bh-stat">⚪&nbsp;Not active. You're on standard 4G.</div>`;
+    else stat=S.has5G?`<div class="bh-stat">⚪&nbsp;Not active. You're on standard 4G.</div>`:`<div class="bh-stat">📵&nbsp;Your phone is 4G only. Boosters stay in your inventory and switch on with a 5G phone.</div>`;
     $('#bhero').innerHTML=banner(t)+`<div class="bh-b"><div class="bh-apps"><b>${b.name}</b> · ${b.cat}. 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</div>${stat}</div>`;
     const gs=groups(t), same=!!a;
     $('#invCount').textContent=`${count(t)} ${b.short} · ${count()} total`;
-    $('#inv').innerHTML=gs.length?gs.map(g=>{const ms=g.exp-Date.now();return `<div class="inv-i${ms<3*DAY?' soon':''}">${tile(t,g.tier)}<div class="inv-m"><b>${b.name}</b>${g.ids.length>1?`<span class="qty">×${g.ids.length}</span>`:''}<div><span class="src src-${g.src}">${SRC[g.src]}${g.note?' · '+g.note:''}</span></div><div class="inv-exp">Use within ${expTxt(ms)}</div></div><button class="inv-go" data-act="${g.ids[0]}">${same?'Add time':'Activate'}</button></div>`}).join('')
-      :`<div class="inv-empty">No ${b.name}s yet.<br>Buy one below, or earn Star Points with Daily Puzzles in Games.</div>`;
-    $('#buyTitle').textContent=`Get more ${b.short} boosters`;
-    // cash options first; the Star Points option sits last, on the right
-    $('#buyrow').innerHTML=['h3','h6','h12'].map(k=>{const T=TIERS[k];return `<button class="buy${k==='h6'?' hot':''}" data-buy="${k}">${T.tag?`<span class="buy-tag">${T.tag}</span>`:''}<b class="buy-h">${T.label}</b><span class="buy-d">${T.data} 5G data</span><span class="buy-p">Rs ${T.price}</span><span class="buy-x">${T.save||''}</span><span class="buy-v">Valid 30 days</span><span class="buy-e"><span class="coin"></span>+${spForLkr(T.price)} Star Point${spForLkr(T.price)===1?'':'s'}</span><span class="buy-cta">Buy</span></button>`}).join('')
-      +`<button class="buy coin-opt" data-buy="m30"><span class="buy-tag">Star Points</span><b class="buy-h">30 min</b><span class="buy-d">500 MB 5G data</span><span class="buy-p"><span class="coin"></span>${TIERS.m30.coin}</span><span class="buy-x" style="color:var(--muted)">${fmt(redeemable())} you can use</span><span class="buy-v">Valid 7 days</span><span class="buy-cta">Use Star Points</span></button>`;
-    tickInd();requestAnimationFrame(syncRowArrows);
+    $('#inv').innerHTML=gs.length?gs.map(g=>{const ms=g.exp-Date.now();return `<div class="inv-i${ms<3*DAY?' soon':''}">${tile(t,g.tier)}<div class="inv-m"><b>${b.name}</b>${g.ids.length>1?`<span class="qty">×${g.ids.length}</span>`:''}<div><span class="src src-${g.src}">${SRC[g.src]}${g.note?' · '+g.note:''}</span></div><div class="inv-exp">Use within ${expTxt(ms)}</div></div><button class="inv-go${S.has5G?'':' locked'}" data-act="${g.ids[0]}">${S.has5G?(same?'Add time':'Activate'):'🔒 Activate'}</button></div>`}).join('')
+      :`<div class="inv-empty">No ${b.name}s yet.<br>Buy one in the shop, claim a free one in Rewards, or earn Star Points with Daily Puzzles in Games.</div>`;
+    // the shop lives on its own page now: one row that takes you to this type's boosters there
+    $('#toShop').innerHTML=`<span class="sl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L19.5 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="sl-t"><b>Get more ${b.short} boosters</b><small>From Rs 149, or ${TIERS.m30.coin} Star Points</small></span><svg class="sl-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>`;
+    tickInd();
   }
+  $('#btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b){S.bt=b.dataset.bt;renderBoost()}};
+  $('#inv').onclick=e=>{const b=e.target.closest('[data-act]');if(b)activate(+b.dataset.act)};
+  $('#toShop').onclick=()=>openBoost(S.bt,'buy');
+
+  // ---- Buy Boosters: every type and size side by side
+  function renderShop(){
+    const r=redeemable(),c=TIERS.m30.coin;
+    $('#shopList').innerHTML=Object.keys(BT).map(k=>{const b=BT[k];return `<div class="shop-sec" id="shop-${k}" style="${tc(k)}">
+      <div class="shop-h"><span class="run-ic">${b.ic}</span><div><b>${b.name}</b><small>${b.cat} · ${b.apps.map(x=>x[0]).join(', ')}</small></div></div>
+      <div class="shop-row">${['h3','h6','h12'].map(tier=>{const T=TIERS[tier],pts=spForLkr(T.price);return `<button class="sc${tier==='h6'?' hot':''}" data-sbt="${k}" data-sbuy="${tier}">${T.tag?`<span class="sc-tag">${T.tag}</span>`:''}<b class="sc-h">${T.label}</b><span class="sc-d">${T.data} 5G data</span><span class="sc-p">Rs ${T.price}</span><span class="sc-x">${T.save||'&nbsp;'}</span><span class="sc-v">Valid 30 days</span><span class="sc-e"><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</span><span class="sc-cta">Buy</span></button>`}).join('')}
+        <button class="sc pts" data-sbt="${k}" data-sbuy="m30"><span class="sc-tag">Star Points</span><b class="sc-h">30 min</b><span class="sc-d">500 MB 5G data</span><span class="sc-p"><span class="coin"></span>${c}</span><span class="sc-x">${fmt(r)} you can use</span><span class="sc-v">Valid 7 days</span><span class="sc-e">&nbsp;</span><span class="sc-cta">Use Star Points</span></button></div></div>`}).join('');
+  }
+  $('#v-shop').addEventListener('click',e=>{const b=e.target.closest('[data-sbuy]');if(!b)return;S.bt=b.dataset.sbt;startClock();buy(b.dataset.sbuy)});
+
   // ---- desktop: drag any carousel with the mouse (touch keeps its native swipe)
-  const DRAG='.buyrow,.promos,.h-tiles,.h-banners,.ppl,.composer .chips,.rw-chips';
+  const DRAG='.promos,.shop-row,.h-tiles,.h-banners,.ppl,.composer .chips,.rw-chips';
   document.querySelectorAll(DRAG).forEach(el=>el.classList.add('drag-x'));
   let drag=null;
   document.addEventListener('pointerdown',e=>{
@@ -1383,16 +1552,7 @@ h2{font-weight:600;letter-spacing:0}
     const l=d.el.scrollLeft;d.el.classList.remove('dragging');d.el.scrollLeft=l;
     const kill=ev=>{ev.stopPropagation();ev.preventDefault()};
     addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>removeEventListener('click',kill,{capture:true}),0);
-    syncRowArrows();
   });
-  // arrows next to "Get more": one card per click
-  function syncRowArrows(){const r=$('#buyrow'),[p,n]=document.querySelectorAll('#buyH [data-row]');if(!r||!p)return;p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
-  $('#buyH').addEventListener('click',e=>{const b=e.target.closest('[data-row]');if(!b)return;const r=$('#buyrow'),c=r.querySelector('.buy');r.scrollBy({left:+b.dataset.row*((c?c.offsetWidth:132)+10),behavior:'smooth'})});
-  $('#buyrow').addEventListener('scroll',syncRowArrows,{passive:true});
-
-  $('#btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b){S.bt=b.dataset.bt;renderBoost()}};
-  $('#inv').onclick=e=>{const b=e.target.closest('[data-act]');if(b)activate(+b.dataset.act)};
-  $('#buyrow').onclick=e=>{const b=e.target.closest('[data-buy]');if(b)buy(b.dataset.buy)};
 
   // ---- bottom sheet
   function sheet(html,acts,type){
@@ -1408,11 +1568,19 @@ h2{font-weight:600;letter-spacing:0}
   // ---- activate: boosters of different types run side by side; the same type adds time and data
   function activate(id){
     const i=S.inv.find(x=>x.id===id);if(!i)return;
+    if(!S.has5G){need5G(i);return false}
     const a=S.act[i.type],T=TIERS[i.tier],b=BT[i.type];
     S.inv=S.inv.filter(x=>x!==i);
     if(a){a.end+=T.min*60e3;a.mbTotal+=T.mb;a.mbLeft+=T.mb;a.preview=false;toast(`${b.ic} ${b.name} extended · +${T.label} and ${T.data}`)}
     else{S.act[i.type]={type:i.type,end:Date.now()+T.min*60e3,mbTotal:T.mb,mbLeft:T.mb,rate:T.mb/(T.min*60)*.7};const n=running().length;toast(`⚡ ${b.name} is on · ${T.label} of 5G for ${b.cat.toLowerCase()} apps${n>1?` · ${n} boosters running`:''}`)}
     setNet(true);startClock();done('boost');renderAll();
+  }
+  // 4G-only phone: boosters can be claimed, bought and gifted, but not switched on
+  function need5G(i){
+    const b=BT[i.type],T=TIERS[i.tier];
+    sheet(`<div class="n5"><span class="n5-ph">📱<b>4G</b></span><span class="n5-ar">→</span><span class="n5-ph on">📱<b>5G</b></span></div>
+      <h3>This booster needs a 5G phone</h3><p class="sub" style="margin-top:4px">Your phone connects to 4G only, so your ${b.name} (${T.label}) can't switch on. It stays in My Boosters until it expires (${expTxt(i.exp-Date.now())}). Use it on a 5G phone, or gift it to someone who has one.</p>`,
+      [['Gift it instead',()=>{go('community');setCt('gift')}],['See 5G phones',()=>toast('5G phones · not part of this demo')],['Got it',null,'ghost']],i.type);
   }
   function startFree(type,tier,note){const it=mk(type,tier,'campaign',7,note);S.inv.push(it);activate(it.id,true)}
 
@@ -1422,8 +1590,8 @@ h2{font-weight:600;letter-spacing:0}
     const rows=coin
       ?`<div><span>Price</span><b>${T.coin} Star Points (${spRs(T.coin)})</b></div><div><span>Your balance</span><b>${redeemable()>=T.coin?`${fmt(S.bal)} → ${fmt(S.bal-T.coin)}`:`${fmt(S.bal)} · need ${T.coin-redeemable()} more`}</b></div><div><span>You can redeem</span><b>${fmt(redeemable())} (${CFG.starPointsMinimumBalance} stay in your account)</b></div><div><span>Use within</span><b>7 days</b></div>`
       :`<div><span>Price</span><b>Rs ${T.price} + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 1904</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>${spTxt(spForLkr(T.price))}</b></div><div><span>Use within</span><b>30 days</b></div>`;
-    sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${T.data} of 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</p><div class="sh-rows">${rows}</div>`,
-      [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)],['Buy and activate now',()=>doBuy(tier,true),'ghost']],t);
+    sheet(`${banner(t)}<h3>${b.name} · ${T.label}</h3><p class="sub" style="margin-top:2px">${T.data} of 5G priority on ${b.apps.map(x=>x[0]).join(', ')}.</p>${S.has5G?'':'<p class=\"n5-warn\">📵 Needs a 5G phone to switch on. Your phone is 4G only.</p>'}<div class="sh-rows">${rows}</div>`,
+      [[coin?`Use ${T.coin} Star Points`:`Pay Rs ${T.price}`,()=>doBuy(tier,false)]].concat(S.has5G?[['Buy and activate now',()=>doBuy(tier,true),'ghost']]:[]),t);
   }
   function doBuy(tier,now){
     const t=S.bt,T=TIERS[tier],coin=!T.price;
@@ -1436,9 +1604,16 @@ h2{font-weight:600;letter-spacing:0}
   }
 
   // ---- share a booster
-  const PPL=[['Amma','#e11d48','077 ••• 4521'],['Thaththa','#0891b2','071 ••• 8830'],['Malli','#7c3aed','076 ••• 1290'],['Kasun','#ca8a04','077 ••• 6614']];
-  $('#ppl').innerHTML=PPL.map((p,i)=>`<button data-to="${i}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')+`<button class="add" id="pplAdd"><span>+</span>Contact</button>`;
-  $('#ppl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pplAdd'){toast('Opening your contacts…');return}shareTo(+b.dataset.to)};
+  // contacts on Dialog (demo data): name, colour, masked number, a hint about what they use
+  const PPL=[['Amma','#e11d48','077 ••• 4521','Family · streams a lot'],['Thaththa','#0891b2','071 ••• 8830','Family'],['Malli','#7c3aed','076 ••• 1290','Family · gamer'],['Kasun','#ca8a04','077 ••• 6614','Gamer · 5G phone'],
+    ['Amaya','#0e7490','070 ••• 3318','5G phone'],['Shanika','#db2777','077 ••• 9042','Streams a lot'],['Dinuk','#2563eb','075 ••• 2287','Gamer'],['Ravi','#ea580c','078 ••• 5530',''],['Nimesha','#16a34a','076 ••• 7714','5G phone'],['Sahan','#475569','071 ••• 6402','']];
+  // gift history before this session: [who, type, tier, days ago]
+  const SENT0=[['Amma','binge','h1',3],['Kasun','clutch','m30',6],['Amma','binge','m30',11],['Malli','scroll','m30',14]];
+  const RECV0=[['Kasun','clutch','m30',1],['Amma','scroll','h1',9]];
+  S.gh='sent';S.thanked={};
+  // the same people row sits on the home page and in Community
+  document.querySelectorAll('.ppl').forEach(el=>{el.innerHTML=PPL.slice(0,4).map((p,i)=>`<button data-to="${i}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')+`<button class="add" data-add><span>+</span>Contact</button>`;
+    el.onclick=e=>{const b=e.target.closest('button');if(!b||el.classList.contains('dragging'))return;if(b.dataset.add!=null){toast('Opening your contacts…');return}shareTo(+b.dataset.to)}});
   function shareTo(pi){
     const p=typeof pi==='number'?PPL[pi]:[pi,'#8f2a7d','saved contact'],gs=groups();
     if(!gs.length){toast('No boosters to share. Buy one in the Booster shop.');return}
@@ -1451,7 +1626,41 @@ h2{font-weight:600;letter-spacing:0}
     S.inv=S.inv.filter(x=>x!==i);S.sent.unshift([who,i]);
     toast(`🎁 ${BT[i.type].name} · ${TIERS[i.tier].label} sent to ${who}`);startClock();done('share');renderAll();
   }
-  function renderShare(){$('#shareLog').innerHTML=S.sent.slice(0,6).map(([w,i])=>`<div><span>${BT[i.type].ic} ${BT[i.type].name} · ${TIERS[i.tier].label}</span><span>to <b>${w}</b></span></div>`).join('')||'<div><span>Nothing sent yet</span><span></span></div>'}
+  // ---- Gift a friend: search, contacts, ask a friend, history
+  const agoTxt=n=>n===0?'Just now':n===1?'Yesterday':`${n} days ago`;
+  const sentAll=()=>S.sent.map(([w,i])=>[w,i.type,i.tier,0]).concat(SENT0);
+  const pAv=p=>`<span class="gf-av" style="background:${p[1]}">${p[0][0]}</span>`;
+  function renderShare(){
+    const sent=sentAll(),by={};sent.forEach(x=>by[x[0]]=(by[x[0]]||0)+1);
+    const top=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
+    $('#gfCount').textContent=`${sent.length} booster${sent.length===1?'':'s'} gifted`;
+    $('#gfTop').textContent=top?`${top} got the most · keep the 5G flowing`:'';
+    $('#gfSent').textContent=sent.length;$('#gfRecv').textContent=RECV0.length;$('#gfPpl').textContent=Object.keys(by).length;
+    renderGfList();
+    const rows=S.gh==='sent'?sent:RECV0;
+    $('#shareLog').innerHTML=rows.map(([w,t,tier,d])=>{const p=PPL.find(x=>x[0]===w)||[w,'#8f2a7d'];
+      return `<div class="gf-h-row">${pAv(p)}<span class="gf-h-m"><b>${BT[t].ic} ${BT[t].name} · ${TIERS[tier].label}</b><small>${S.gh==='sent'?'to':'from'} ${w} · ${agoTxt(d)}</small></span>${S.gh==='recv'?`<button class="gf-thx" data-thx="${w}"${S.thanked[w]?' disabled':''}>${S.thanked[w]?'Thanked ✓':'Say thanks 💌'}</button>`:''}</div>`}).join('')
+      ||'<p class="sub" style="margin:6px 0">Nothing here yet.</p>';
+  }
+  function renderGfList(){
+    const q=($('#gfQ').value||'').trim().toLowerCase(),digits=q.replace(/\D/g,'');
+    const last={};sentAll().forEach(([w,t,tier,d])=>{if(!(w in last)||d<last[w][2])last[w]=[t,tier,d]});
+    const hits=PPL.map((p,i)=>[p,i]).filter(([p])=>!q||p[0].toLowerCase().includes(q)||(digits&&p[2].replace(/\D/g,'').includes(digits)));
+    $('#gfRecent').hidden=!!q;$('#gfClr').hidden=!q;
+    $('#gfListH').textContent=q?'Results':'All contacts';
+    $('#gfN').textContent=q?`${hits.length} found`:`${PPL.length} on Dialog`;
+    $('#gfList').innerHTML=hits.length?hits.map(([p,i])=>{const l=last[p[0]];
+      return `<div class="gf-row">${pAv(p)}<span class="gf-m"><b>${p[0]}</b><small>${p[2]}${p[3]?' · '+p[3]:''}</small>${l?`<small class="gf-last">You sent ${BT[l[0]].short} · ${agoTxt(l[2]).toLowerCase()}</small>`:''}</span><button class="gf-go" data-to="${i}">🎁 Gift</button></div>`}).join('')
+      :`<div class="gf-none"><b>No contacts match “${q.replace(/</g,'&lt;')}”</b>${digits.length>=9?`<button class="btn" data-gnum="${digits}">Gift to ${digits}</button>`:'<small>Try a name, or type a full mobile number.</small>'}</div>`;
+  }
+  $('#gfQ').addEventListener('input',renderGfList);
+  $('#gfClr').onclick=()=>{$('#gfQ').value='';renderGfList();$('#gfQ').focus()};
+  $('#gfList').onclick=e=>{const b=e.target.closest('[data-to]');if(b){shareTo(+b.dataset.to);return}const n=e.target.closest('[data-gnum]');if(n)shareTo(n.dataset.gnum)};
+  $('#gfSeg').onclick=e=>{const b=e.target.closest('[data-gh]');if(!b)return;S.gh=b.dataset.gh;document.querySelectorAll('#gfSeg button').forEach(x=>x.classList.toggle('on',x===b));renderShare()};
+  $('#shareLog').onclick=e=>{const b=e.target.closest('[data-thx]');if(!b)return;S.thanked[b.dataset.thx]=1;toast(`💌 Thank-you sent to ${b.dataset.thx}`);renderShare()};
+  // ask a friend: they get a notification to gift you a booster
+  $('#gfAsk').onclick=()=>{S.asking=1;sheet(`<h3>Ask a friend for a booster</h3><p class="sub" style="margin-top:2px">They get a notification and can gift you one from their inventory.</p><div class="ppl gift-ask">${PPL.slice(0,8).map((p,k)=>`<button data-ask="${k}"><span style="background:${p[1]}">${p[0][0]}</span>${p[0]}</button>`).join('')}</div>`,[['Cancel',()=>{S.asking=0},'ghost']])};
+  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(!b||!S.asking)return;S.asking=0;closeSheet();toast(`🙏 Request sent to ${PPL[+b.dataset.ask][0]}`)});
 
   // ---- booster deals on home: promo banners that open checkout for that exact booster
   const PROMOS=[
@@ -1459,12 +1668,15 @@ h2{font-weight:600;letter-spacing:0}
     {t:'clutch',tier:'h3',k:'Ranked ready',h:'Zero-lag ranked',s:'3 hours + 3 GB on a low-ping 5G lane for PUBG and ML'},
     {t:'scroll',tier:'h12',k:'Best value · save 33%',h:'Scroll all day',s:'12 hours + 12 GB for TikTok, Instagram and WhatsApp calls'}
   ];
-  $('#promos').innerHTML=PROMOS.map((p,i)=>{const T=TIERS[p.tier],pts=spForLkr(T.price);return `<button class="promo" data-promo="${i}" style="${tc(p.t)}"><span class="pr-art">${BT[p.t].ic}</span><span class="pr-k">${BT[p.t].name} · ${p.k}</span><b class="pr-h">${p.h}</b><span class="pr-s">${p.s}</span><span class="pr-f"><span class="pr-p">Rs ${T.price}<small><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</small></span><span class="pr-cta">Buy now</span></span></button>`}).join('');
-  $('#promoDots').innerHTML=PROMOS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-  $('#promos').addEventListener('scroll',()=>{const r=$('#promos'),w=r.querySelector('.promo').offsetWidth+10,i=Math.round(r.scrollLeft/w);document.querySelectorAll('#promoDots i').forEach((d,j)=>d.classList.toggle('on',j===i))},{passive:true});
-  $('#promos').addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;const p=PROMOS[+b.dataset.promo];S.bt=p.t;startClock();buy(p.tier)});
+  const promoHTML=PROMOS.map((p,i)=>{const T=TIERS[p.tier],pts=spForLkr(T.price);return `<button class="promo" data-promo="${i}" style="${tc(p.t)}"><span class="pr-art">${BT[p.t].ic}</span><span class="pr-k">${BT[p.t].name} · ${p.k}</span><b class="pr-h">${p.h}</b><span class="pr-s">${p.s}</span><span class="pr-f"><span class="pr-p">Rs ${T.price}<small><span class="coin"></span>+${pts} Star Point${pts===1?'':'s'}</small></span><span class="pr-cta">Buy now</span></span></button>`}).join('');
+  // the same deals sit on the home page and at the top of Buy Boosters
+  [['#promos','#promoDots'],['#shopPromos','#shopDots']].forEach(([r,d])=>{
+    const row=$(r),dots=$(d);row.innerHTML=promoHTML;dots.innerHTML=PROMOS.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+    row.addEventListener('scroll',()=>{const w=row.querySelector('.promo').offsetWidth+10,i=Math.round(row.scrollLeft/w);dots.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===i))},{passive:true});
+    row.addEventListener('click',e=>{const b=e.target.closest('[data-promo]');if(!b)return;e.stopPropagation();const p=PROMOS[+b.dataset.promo];S.bt=p.t;startClock();buy(p.tier)});
+  });
 
-  // ---- Gifts & Rewards: free boosters from Dialog and campaigns, claimed like vouchers
+  // ---- Rewards: free boosters from Dialog and campaigns, claimed like vouchers
   // state: claim (ready), soon (campaign not started), locked (needs an action first). All demo data.
   const RW=[
     {id:'loyal',src:'dialog',t:'binge',tier:'h1',title:'Loyalty treat',sub:'Thanks for 3 years with Dialog',days:2},
@@ -1478,7 +1690,9 @@ h2{font-weight:600;letter-spacing:0}
   const rwOpen=()=>RW.filter(r=>!r.soon&&!r.lock&&!S.claimed[r.id]);
   function renderRewards(){
     const n=rwOpen().length,bd=$('#rwBadge');if(bd){bd.hidden=!n;bd.textContent=n}
-    $('#gtN').textContent=n||'';
+    // free boosters waiting: banner on the 5G Boosters home and a "Claim free" tag on the MyDialog tile
+    const cb=$('#claimBnr');if(cb){cb.hidden=!n;cb.innerHTML=`<span class="cb-ic">🎁</span><span><b>${n} free 5G booster${n>1?'s':''} to claim</b><small>From Dialog and live campaigns</small></span><span class="cb-go">Claim</span>`}
+    const tg=$('#hBoostTag');if(tg){tg.className='h-new'+(n?' claim':'');tg.textContent=n?'🎁 Claim free':'New'}
     $('#rwList').innerHTML=RW.filter(r=>S.rf==='all'||r.src===S.rf).map(r=>{
       const T=TIERS[r.tier],b=BT[r.t],got=S.claimed[r.id],live=got&&S.inv.some(i=>i.id===got);
       let foot,btn,cls='';
@@ -1491,10 +1705,27 @@ h2{font-weight:600;letter-spacing:0}
         ${r.pct&&!got?`<div class="rw-pct"><i style="width:${r.pct}%"></i></div><small class="rw-pt">${r.pct}% claimed</small>`:''}
         <div class="rw-f"><span>${foot}</span>${btn}</div></div></div>`}).join('')||'<p class="sub">Nothing here right now.</p>';
   }
+  // ---- MyDialog notifications: free boosters from Dialog and live booster campaigns
+  S.seen={};
+  const noteOf=r=>{const b=BT[r.t],T=TIERS[r.tier];return r.src==='dialog'
+    ?{ic:'🎁',h:`Dialog sent you a free ${b.name}`,s:`${T.label} + ${T.data} · ${r.title}. Claim it in Rewards.`,t:r.days>4?'Today':'2h ago'}
+    :{ic:'📣',h:`${r.title} is live`,s:`Claim a free ${b.name} (${T.label}) while it lasts${r.pct?` · ${r.pct}% claimed`:''}.`,t:'1h ago'}};
+  function renderNotes(){const n=rwOpen().filter(r=>!S.seen[r.id]).length,el=$('#hBellN');if(el){el.hidden=!n;el.textContent=n}$('#hBell').classList.toggle('has',!!n)}
+  function openNotes(){
+    const list=rwOpen();
+    sheet(`<h3>Notifications</h3>${S.has5G?'':'<p class="n5-warn" style="margin-top:6px">📵 Your phone is 4G only. Claim these now and keep them for a 5G phone.</p>'}
+      <div class="nt-list">${list.map(r=>{const x=noteOf(r);return `<button class="nt${S.seen[r.id]?'':' new'}" data-nt="${r.id}" style="${tc(r.t)}"><span class="nt-ic">${x.ic}</span><span class="nt-m"><b>${x.h}</b><small>${x.s}</small></span><span class="nt-t">${x.t}</span></button>`}).join('')
+        ||'<p class="sub" style="margin:10px 0">You’re all caught up.</p>'}</div>`,[['Close',null,'ghost']]);
+    list.forEach(r=>S.seen[r.id]=1);setTimeout(renderNotes,400);
+  }
+  $('#hBell').onclick=e=>{e.stopPropagation();openNotes()};
+  $('#shBody').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(!b)return;closeSheet();startClock();openMini('home');go('rewards')});
   function claim(id){
     const r=RW.find(x=>x.id===id);if(!r||S.claimed[id])return;
     const it=mk(r.t,r.tier,r.src==='dialog'?'gift':'campaign',7,r.title);S.inv.push(it);S.claimed[id]=it.id;
-    chime();toast(`🎟️ Free ${BT[r.t].name} · ${TIERS[r.tier].label} added to your inventory`);startClock();done('claim');renderAll();
+    startClock();done('claim');renderAll();renderNotes();
+    celebrate(BT[r.t].ic,'Claimed!',`Free ${BT[r.t].name} · ${TIERS[r.tier].label} + ${TIERS[r.tier].data}. It's in My Boosters.`,
+      {note:S.has5G?`Use it within 7 days`:`Your phone is 4G only. The booster waits in My Boosters for a 5G phone (use within 7 days).`});
   }
   $('#rwList').addEventListener('click',e=>{
     const c=e.target.closest('[data-claim]');if(c){claim(c.dataset.claim);return}
@@ -1502,15 +1733,13 @@ h2{font-weight:600;letter-spacing:0}
     if(e.target.closest('[data-lock]'))toast('Reload · not part of this demo');
   });
   $('#rwChips').onclick=e=>{const b=e.target.closest('[data-rf]');if(!b)return;S.rf=b.dataset.rf;document.querySelectorAll('#rwChips button').forEach(x=>x.classList.toggle('on',x===b));renderRewards()};
-  function setGt(k){document.querySelectorAll('#gtabs button').forEach(b=>b.classList.toggle('on',b.dataset.gt===k));$('#gp-claim').hidden=k!=='claim';$('#gp-gift').hidden=k!=='gift';$('#v-gifts').scrollTop=0}
-  $('#gtabs').onclick=e=>{const b=e.target.closest('[data-gt]');if(b)setGt(b.dataset.gt)};
   // links into Community open the right tab
   document.addEventListener('click',e=>{const c=e.target.closest('[data-cto]');if(c)setTimeout(()=>setCt(c.dataset.cto),0)});
 
   // ---- Dia's suggestion: use the Binge Booster that expires first
-  function diaActivate(){const g=soonest('binge');if(!g){openBoost('binge','buy');return null}activate(g.id,true);return g}
+  function diaActivate(){const g=soonest('binge');if(!g){openBoost('binge','buy');return null}if(activate(g.id,true)===false)return false;return g}
 
-  function renderAll(){renderInd();renderActs();renderShare();renderMatch();renderRewards();if($('#v-boost').classList.contains('active'))renderBoost()}
+  function renderAll(){renderInd();renderActs();renderShare();renderMatch();renderRewards();if($('#v-boost').classList.contains('active'))renderBoost();if($('#v-shop').classList.contains('active'))renderShop()}
 
   // ---- 1s tick: count down, use data, end when time or data runs out
   setInterval(()=>{
@@ -1526,7 +1755,7 @@ h2{font-weight:600;letter-spacing:0}
   // ---- Dia
   const chat=$('#chat');
   function say(who, html, acts){const m=document.createElement('div');m.className='msg '+who;m.innerHTML=html;if(acts){const a=document.createElement('div');a.className='acts';acts.forEach(([t,fn,alt])=>{const b=document.createElement('button');b.textContent=t;if(alt)b.className='alt';b.onclick=()=>{a.remove();fn()};a.appendChild(b)});m.appendChild(a)}chat.appendChild(m);requestAnimationFrame(()=>{$('#v-dia').scrollTop=1e6})}
-  function diaIntro(){say('dia','Hi Nadeesha 👋 I can switch on your boosters, send them to family, or tell you when the network gets busy. What do you need?',[['Activate a Binge Booster',()=>{say('me','Activate a Binge Booster');const g=diaActivate();if(!g){say('dia','You’re out of Binge Boosters. I opened the shop for you.');return}say('dia',`Done ⚡ I used your ${TIERS[g.tier].label} Binge Booster that expires first. Streams stay in HD.`)}],['Not now',()=>say('dia','No problem. Just say “boost” whenever you need it.'),true]])}
+  function diaIntro(){say('dia','Hi Nadeesha 👋 I can switch on your boosters, send them to family, or tell you when the network gets busy. What do you need?',[['Activate a Binge Booster',()=>{say('me','Activate a Binge Booster');const g=diaActivate();if(g===false){say('dia','Your phone connects to 4G only, so I can’t switch on 5G boosters. They’re safe in My Boosters for when you’re on a 5G phone.');return}if(!g){say('dia','You’re out of Binge Boosters. I opened the shop for you.');return}say('dia',`Done ⚡ I used your ${TIERS[g.tier].label} Binge Booster that expires first. Streams stay in HD.`)}],['Not now',()=>say('dia','No problem. Just say “boost” whenever you need it.'),true]])}
   const names={amma:'Amma','අම්මා':'Amma','අම්මාට':'Amma','அம்மா':'Amma','அம்மாவுக்கு':'Amma',thaththa:'Thaththa',appa:'Appa',malli:'Malli',akka:'Akka',nangi:'Nangi',kasun:'Kasun'};
   const TYPE_WORDS=[['binge',/binge|watch|youtube|netflix|stream|video|movie|cricket|match/i],['scroll',/scroll|social|tiktok|facebook|whatsapp|insta/i],['clutch',/clutch|gam(e|ing)|pubg|roblox|legends|cod\b/i]];
   // DIA sends boosters from your inventory. Raw data gifts are gone: a GB request becomes a booster offer.
@@ -1568,31 +1797,9 @@ h2{font-weight:600;letter-spacing:0}
   $('#diaForm').onsubmit=e=>{e.preventDefault();const v=$('#diaIn').value.trim();if(!v)return;startClock();$('#diaIn').value='';handle(v)};
 
   // ---- Community tabs
-  function setCt(k){document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.ct===k));$('#cp-arenas').hidden=k!=='arenas';$('#cp-match').hidden=k!=='match';$('#v-community').scrollTop=0}
+  function setCt(k){document.querySelectorAll('#ctabs button').forEach(b=>b.classList.toggle('on',b.dataset.ct===k));$('#cp-gift').hidden=k!=='gift';$('#cp-match').hidden=k!=='match';$('#v-community').scrollTop=0}
   $('#ctabs').onclick=e=>{const b=e.target.closest('[data-ct]');if(b)setCt(b.dataset.ct)};
-
-  // ---- 5G Arenas: check in to collect a free booster (goes to your inventory)
-  S.checked={};
-  let selZone=document.querySelector('.zone[data-near]');
-  function drawZone(){
-    const z=selZone,near=!!z.dataset.near,t=z.dataset.bt,T=TIERS[z.dataset.tier],got=S.checked[z.dataset.z];
-    $('#zName').textContent=z.dataset.z;
-    $('#zDist').textContent=z.dataset.d+(near?' · 312 people checked in today':' · walk there to check in');
-    $('#zPill').textContent=near?'In range':'Out of range';$('#zPill').className='pill '+(near?'good':'gold');
-    $('#zReward').innerHTML=`${tile(t,z.dataset.tier)}<div><small>${z.dataset.feat?'★ Featured Arena this week':'Arena reward'}</small><b>Free ${BT[t].name}</b><span>${T.label} + ${T.data} · use within 7 days</span></div>`;
-    const btn=$('#checkinBtn');btn.disabled=false;
-    if(got){const live=S.inv.some(i=>i.id===got);btn.textContent=live?`Activate ${BT[t].name} now`:'Collected ✓';btn.disabled=!live}
-    else btn.textContent=near?`Check in · collect ${BT[t].short} Booster`:'Get directions';
-  }
-  $('#mapSvg').addEventListener('click',e=>{const z=e.target.closest('.zone');if(!z)return;selZone=z;drawZone()});
-  $('#checkinBtn').onclick=()=>{
-    const z=selZone,t=z.dataset.bt,got=S.checked[z.dataset.z];
-    if(got){activate(got);drawZone();return}
-    if(!z.dataset.near){toast('Opening directions to '+z.dataset.z+'…');return}
-    const it=mk(t,z.dataset.tier,'campaign',7,z.dataset.z.split(' ')[0]+' '+z.dataset.z.split(' ')[1]+' Arena');S.inv.push(it);S.checked[z.dataset.z]=it.id;
-    startClock();chime();toast(`📍 ${z.dataset.z}: free ${BT[t].name} added to your inventory`);renderAll();drawZone();
-  };
-  drawZone();
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-go="community"]');if(g&&!g.dataset.cto)setCt('gift')});
 
   // ---- Match Day: watch with a Binge Booster, hit the fan goal, earn +1 GB
   function renderMatch(){
@@ -1607,10 +1814,10 @@ h2{font-weight:600;letter-spacing:0}
   $('#matchJoin').onclick=e=>{
     const b=e.target.closest('[data-mj]');if(!b)return;const m=b.dataset.mj;
     if(m==='on'){joinMatch();return}
-    if(m==='use'){const g=soonest('binge');if(g){activate(g.id,true);joinMatch()}return}
+    if(m==='use'){const g=soonest('binge');if(g&&activate(g.id,true)!==false)joinMatch();return}
     S.bt='binge';
     sheet(`${banner('binge')}<h3>Join the match with a Binge Booster</h3><p class="sub" style="margin-top:2px">3 hours + 3 GB of 5G on YouTube, Netflix, Dialog Play and Twitch. Covers the rest of the match.</p><div class="sh-rows"><div><span>Price</span><b>Rs 149 + tax</b></div><div><span>Pay with</span><b>Add to Dialog bill · 077 ••• 1904</b></div><div><span>Match bonus</span><b>+1 GB when the fan goal is hit</b></div><div class="sp-earn-row"><span>You earn</span><b><span class="coin"></span>+1 Star Point (Rs 1)</b></div></div>`,
-      [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);activate(it.id,true);joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
+      [['Pay Rs 149 and join',()=>{const it=mk('binge','h3','paid',30);S.inv.push(it);if(activate(it.id,true)===false)return;joinMatch();setTimeout(()=>earn(spForLkr(149),'Binge Booster · 3 hours (Rs 149)'),250)}],['Cancel',null,'ghost']],'binge');
   };
   function joinMatch(){
     if(S.joinedMatch)return;S.joinedMatch=true;startClock();
@@ -1647,8 +1854,8 @@ h2{font-weight:600;letter-spacing:0}
 
   // ---- language: Sinhala / Tamil / English
   const I18N={
-    si:{gm:'සුබ උදෑසනක්',wallet:'ස්ටාර් පොයින්ට්ස්',pay:'ගෙවන්න',boost:'බූස්ට්',share:'බෙදන්න',save:'ඉතිරි කරන්න',askDia:'Dia ගෙන් අහන්න',saveLine:'නොවැ. 30 DF ඉතුරුම් ගිණුමට',recent:'මෑත ගනුදෙනු',nHome:'මුල් පිටුව',nArenas:'කලාප',nTogether:'එකට',boostH:'බූස්ට්',earned:'ඔබ උපයා ගත්තා',ofPriority:'ස්ටාර් පොයින්ට්ස්',useNow:'5G බූස්ටරයකට යොදන්න ⚡',done:'හරි',togetherH:'එකට',arenasH:'5G කලාප',nPlay:'ක්‍රීඩා',playH:'දෛනික ප්‍රහේලිකා',playSub:'දිනකට නව ප්‍රහේලිකා 3ක්. විසඳා උපයන්න.'},
-    ta:{gm:'காலை வணக்கம்',wallet:'ஸ்டார் பாயிண்ட்ஸ்',pay:'செலுத்து',boost:'பூஸ்ட்',share:'பகிர்',save:'சேமி',askDia:'Dia-விடம் கேள்',saveLine:'நவ. 30 அன்று DF சேமிப்புக்கு',recent:'சமீபத்தியவை',nHome:'முகப்பு',nArenas:'மண்டலம்',nTogether:'ஒன்றாக',boostH:'பூஸ்ட்',earned:'நீங்கள் பெற்றது',ofPriority:'ஸ்டார் பாயிண்ட்ஸ்',useNow:'5G பூஸ்டருக்குப் பயன்படுத்து ⚡',done:'முடிந்தது',togetherH:'ஒன்றாக',arenasH:'5G மண்டலங்கள்',nPlay:'விளையாடு',playH:'தினசரி புதிர்கள்',playSub:'தினமும் 3 புதிய புதிர்கள். தீர்த்து சம்பாதியுங்கள்.'}
+    si:{gm:'සුබ උදෑසනක්',wallet:'ස්ටාර් පොයින්ට්ස්',pay:'ගෙවන්න',boost:'බූස්ට්',share:'බෙදන්න',save:'ඉතිරි කරන්න',askDia:'Dia ගෙන් අහන්න',saveLine:'නොවැ. 30 DF ඉතුරුම් ගිණුමට',recent:'මෑත ගනුදෙනු',nHome:'මුල් පිටුව',nTogether:'එකට',boostH:'බූස්ට්',earned:'ඔබ උපයා ගත්තා',ofPriority:'ස්ටාර් පොයින්ට්ස්',useNow:'5G බූස්ටරයකට යොදන්න ⚡',done:'හරි',togetherH:'එකට',nPlay:'ක්‍රීඩා',playH:'දෛනික ප්‍රහේලිකා',playSub:'දිනකට නව ප්‍රහේලිකා 3ක්. විසඳා උපයන්න.'},
+    ta:{gm:'காலை வணக்கம்',wallet:'ஸ்டார் பாயிண்ட்ஸ்',pay:'செலுத்து',boost:'பூஸ்ட்',share:'பகிர்',save:'சேமி',askDia:'Dia-விடம் கேள்',saveLine:'நவ. 30 அன்று DF சேமிப்புக்கு',recent:'சமீபத்தியவை',nHome:'முகப்பு',nTogether:'ஒன்றாக',boostH:'பூஸ்ட்',earned:'நீங்கள் பெற்றது',ofPriority:'ஸ்டார் பாயிண்ட்ஸ்',useNow:'5G பூஸ்டருக்குப் பயன்படுத்து ⚡',done:'முடிந்தது',togetherH:'ஒன்றாக',nPlay:'விளையாடு',playH:'தினசரி புதிர்கள்',playSub:'தினமும் 3 புதிய புதிர்கள். தீர்த்து சம்பாதியுங்கள்.'}
   };
   const EN={};document.querySelectorAll('[data-i18n]').forEach(el=>EN[el.dataset.i18n]=el.textContent);
   let LANG='en';
@@ -1667,7 +1874,7 @@ h2{font-weight:600;letter-spacing:0}
   }
   $('#celOk').onclick=()=>{$('#celebrate').hidden=true};
   // after a puzzle reward, spending on a 5G booster is the first redemption offered (needs Dialog approval)
-  $('#celAlt').onclick=()=>{$('#celebrate').hidden=true;openBoost(S.bt,'buy')};
+  $('#celAlt').onclick=()=>{$('#celebrate').hidden=true;openBoost(S.bt,'points')};
 
   // ---- opening splash (doesn't start the loop timer)
   const sp=$('#splash');let spT; // plays when the mini program is opened from MyDialog
@@ -1744,65 +1951,111 @@ h2{font-weight:600;letter-spacing:0}
       lsJset(SKEY,s);
     }
     const got=(daily?daily.points:0)+(bonus?bonus.points:0);
-    earn(got,`Daily Puzzles · ${tier.label}${bonus&&bonus.points?' + streak bonus':''}`,!quiet);
+    if(quiet){earn(got,`Daily Puzzles · ${tier.label}${bonus&&bonus.points?' + streak bonus':''}`);renderPz();if(got)toast(`🎁 Yesterday's puzzle chest · ${spTxt(got)}`);return}
     renderPz();
-    if(quiet){if(got)toast(`🧩 Daily Puzzles · ${spTxt(got)}`);return}
-    setTimeout(()=>revealReward(tier,daily,bonus,s),1800);
+    return {tier,daily,bonus,s};
   }
-  function revealReward(tier,daily,bonus,s){
-    const pts=daily.points,m=monthPts(monthOf(puzzleDay()));
-    const emo={Standard:'⭐',Lucky:'🍀',Jackpot:'💎'}[tier.label]||'🧩';
-    let title={Standard:'All 3 solved!',Lucky:'Lucky!',Jackpot:'Jackpot!'}[tier.label]||'All 3 solved!',sub;
-    if(!pts){title='All 3 solved!';sub='Monthly Star Points limit reached — resets on the 1st. Puzzles stay free to play.'}
-    else{
-      sub=`${spTxt(pts)} added to your Star Points.`;
-      if(daily.capped)sub+=` That's the last of this month's ${CFG.monthlyCapPerNic}. The limit resets on the 1st.`;
-    }
-    if(bonus)sub+=bonus.points?` Plus ${spTxt(bonus.points)} for your ${CFG.streakLengthDays}-day streak!`:'';
-    else if(m<CFG.monthlyCapPerNic)sub+=` ${streakLine(s)}.`;
-    celebrate(emo,title,sub,{note:minBalLine()||capLine(m),alt:redeemable()>=TIERS.m30.coin});
+  // ---- daily chest (Duolingo style): opening it pays today's draw and adds a day to the streak
+  const wdOf=d=>new Date(Date.UTC(2026,0,1)+d*DAY).getUTCDay(),WL='SMTWTFS';
+  function openChest(){
+    const t=puzzleDay();if(ledger().some(e=>e.entryId===dailyId(t)))return;
+    const r=settleDay(t);if(r)showChest(r);
   }
+  function cfConfetti(){const c=$('#cfConfetti');c.innerHTML='';const cols=['#fbb823','#f37021','#e1195b','#ffffff','#2a8fe0'];
+    for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*.4)+'s';c.appendChild(p)}}
+  function showChest(r){
+    const fx=$('#chestfx'),pts=r.daily?r.daily.points:0,lab=r.tier.label,chest=$('#cfChest');
+    fx.hidden=false;$('#cfStage1').hidden=false;$('#cfStage2').hidden=true;$('#cfConfetti').innerHTML='';
+    $('#cfTitle').textContent='All 3 solved!';$('#cfSub').textContent='Tap the chest to open it';
+    $('#cfStar').className='cf-star';$('#cfPts').textContent='+'+pts;$('#cfNext').hidden=true;
+    chest.className='cf-chest ready';chest.disabled=false;
+    chest.onclick=()=>{
+      chest.disabled=true;chest.className='cf-chest shake';
+      setTimeout(()=>{
+        chest.className='cf-chest open';
+        if(pts){$('#cfStar').classList.add('pop');chime();cfConfetti();setTimeout(()=>earn(pts,`Daily Puzzles · ${lab} chest`),500)}
+        $('#cfTitle').textContent=!pts?'Chest opened':{Standard:'Chest opened!',Lucky:'Lucky chest!',Jackpot:'Jackpot!'}[lab]||'Chest opened!';
+        $('#cfSub').textContent=!pts?'Monthly Star Points limit reached · resets on the 1st':`${spTxt(pts)} added to your Star Points`+(r.daily.capped?`. That's the last of this month's ${CFG.monthlyCapPerNic}.`:'');
+        setTimeout(()=>{$('#cfNext').hidden=false},600);
+      },600);
+    };
+    $('#cfNext').onclick=()=>streakStage(r);
+  }
+  function streakStage(r){
+    $('#cfStage1').hidden=true;$('#cfStage2').hidden=false;$('#cfConfetti').innerHTML='';
+    const N=CFG.streakLengthDays,t=puzzleDay(),c=r.bonus?N:r.s.count,start=t-(c-1);
+    $('#cfN').textContent=c-1;$('#cfBonus').className='cf-star cf-bonus';
+    $('#cfDays').innerHTML=Array.from({length:N},(_,i)=>i===N-1?`<span class="cf-day ms${i<c-1?' on':''}"><svg class="chest" viewBox="0 0 48 44" aria-hidden="true"><ellipse cx="24" cy="41" rx="18" ry="2.5" fill="rgba(0,0,0,.18)"/><rect x="5" y="19" width="38" height="21" rx="3" fill="#7a1268"/><rect x="5" y="25" width="38" height="3" fill="#5c0d4f" opacity=".5"/><rect x="21" y="19" width="6" height="21" fill="#fbb823"/><g class="lid"><path d="M5 20 Q5 7 24 7 Q43 7 43 20Z" fill="#a3247f"/><rect x="5" y="17" width="38" height="4" fill="#fbb823"/><rect x="21" y="7.5" width="6" height="12" fill="#fbb823"/></g><rect x="19.5" y="20" width="9" height="9" rx="2" fill="#fff6d6" stroke="#c98a00" stroke-width="1.2"/><circle cx="24" cy="24" r="1.4" fill="#c98a00"/></svg></span>`:`<span class="cf-day${i<c-1?' on':''}">${WL[wdOf(start+i)]}</span>`).join('');
+    $('#cfSTitle').textContent=`${Math.max(1,c-1)} day streak`;
+    $('#cfSSub').textContent='';
+    const mb=minBalLine(),m=monthPts(monthOf(t));
+    $('#cfNote').hidden=true;$('#cfSpend').hidden=true;
+    // today's flame lights up, the count ticks over
+    setTimeout(()=>{
+      const today=$('#cfDays').children[c-1];today.classList.add('on','fill');
+      $('#cfN').textContent=c;$('#cfFlame').classList.remove('bump');$('#cfFlame').offsetWidth;$('#cfFlame').classList.add('bump');
+      $('#cfSTitle').textContent=`${c} day streak!`;
+      $('#cfSSub').textContent=r.bonus?'The streak chest is open':c===N-1?'One more day to open the streak chest':'Solve all 3 tomorrow to keep it going';
+      if(r.bonus){
+        today.classList.add('open');
+        const bp=r.bonus.points;
+        if(bp){$('#cfBPts').textContent='+'+bp;$('#cfBonus').classList.add('pop');chime();cfConfetti();setTimeout(()=>earn(bp,`Daily Puzzles · ${N}-day streak chest`),500)}
+        $('#cfSSub').textContent=bp?`Streak chest: ${spTxt(bp)}. A new streak starts tomorrow.`:'Streak chest opened. Monthly Star Points limit reached · resets on the 1st';
+      }
+      const note=mb||(m>=CFG.monthlyCapPerNic?'Monthly Star Points limit reached · resets on the 1st':'');
+      if(note){$('#cfNote').textContent=note;$('#cfNote').hidden=false}
+      $('#cfSpend').hidden=redeemable()<TIERS.m30.coin;
+    },550);
+  }
+  $('#cfDone').onclick=()=>{$('#chestfx').hidden=true;renderPz()};
+  $('#cfSpend').onclick=()=>{$('#chestfx').hidden=true;renderPz();openBoost(S.bt,'points')};
 
-  // reward panel on top of the Games page, plus the badge on MyDialog's Games tile
+  // what the puzzles draw: today's progress, chest state and the streak window
+  function spState(){
+    const t=puzzleDay(),n=solvedToday(),all=GAME_IDS.map(g=>resOf(g,t)),opened=ledger().find(e=>e.entryId===dailyId(t));
+    const state=opened?'open':n<3?'locked':all.every(r=>r&&r.won)?'ready':'missed';
+    const s=streakNow();let c=s.count;if(opened&&c===0&&s.last===t)c=CFG.streakLengthDays; // streak chest opened today
+    const start=opened?t-(c-1):t-c;
+    return {n,state,pts:opened?opened.points:0,count:c,capped:monthPts(monthOf(t))>=CFG.monthlyCapPerNic,
+      days:Array.from({length:CFG.streakLengthDays},(_,i)=>({l:WL[wdOf(start+i)],on:i<c,today:start+i===t}))};
+  }
+  function sendState(){if(!playLoaded||!frame.contentWindow)return;try{frame.contentWindow.postMessage(JSON.stringify({source:'mydialog',event:'sp_state',payload:spState()}),'*')}catch(_){}}
+  // MyDialog Games tile: "Earn points" → "Open chest" once all 3 are solved → countdown after it's opened
   function renderPz(){
-    const t=puzzleDay(),n=S.pzOverride!=null?S.pzOverride:solvedToday();
-    const bd=$('#hGamesBadge');if(bd){bd.hidden=n>=3;bd.textContent=3-n}
-    const el=$('#spPz');if(!el)return;
-    const today=ledger().find(e=>e.entryId===dailyId(t)),s=streakNow(),m=monthPts(monthOf(t)),cap=CFG.monthlyCapPerNic;
-    const timer=`<span id="pzTimer">${clock(resetIn()/1000)}</span>`;
-    let head;
-    if(today&&S.pzOverride==null)head=today.points?`<b>Today: ${spTxt(today.points)}${today.rewardTier==='Standard'?'':` — ${today.rewardTier}!`}</b><small>New puzzles in ${timer}</small>`
-      :`<b>All 3 solved today</b><small>Monthly Star Points limit reached — resets on the 1st</small>`;
-    else if(n>=3)head=`<b>All 3 done today</b><small>New puzzles in ${timer}</small>`;
-    else head=`<b>${n} of 3 solved — finish today to earn Star Points</b><small>${m>=cap?'Monthly Star Points limit reached — resets on the 1st':'Win 1, 3 or 10 Star Points (Rs 1–10)'}</small>`;
-    const N=CFG.streakLengthDays,sd=Array.from({length:N},(_,i)=>`<i class="${i<s.count||(s.count===0&&s.last===t)?'on':''}"></i>`).join('');
-    const mb=minBalLine();
-    el.innerHTML=`<div class="spz-top"><div class="spz-dots">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div><div class="spz-h">${head}</div><button class="spz-info" data-spinfo aria-label="How puzzle Star Points work">?</button></div>
-      <div class="spz-row"><span class="spz-ic">🔥</span><span class="spz-t">${streakLine(s)}</span><span class="spz-st">${sd}</span></div>
-      <div class="spz-row"><span class="spz-ic">⭐</span><span class="spz-t">${capLine(m)}</span><span class="spz-bar"><i style="width:${Math.min(100,m/cap*100)}%"></i></span></div>
-      ${mb?`<div class="spz-row spz-mb"><span class="spz-ic">🔒</span><span class="spz-t">${mb}</span></div>`:''}`;
+    const t=puzzleDay(),n=S.pzOverride!=null?S.pzOverride:solvedToday(),st=spState().state;
+    const bd=$('#hGamesBadge');
+    if(bd){const capped=monthPts(monthOf(t))>=CFG.monthlyCapPerNic,ready=S.pzOverride==null&&st==='ready';bd.hidden=false;
+      bd.className='h-earn'+(ready?'':n>=3?' wait':capped?' calm':'');
+      bd.innerHTML=ready?'<i>🎁</i>Open chest':n>=3?`<i>⏱</i><span id="hGamesT">${clock(resetIn()/1000)}</span>`:capped?'Play daily':'<i>✦</i>Earn points';
+      $('#hGames').setAttribute('aria-label',ready?'Games · open today’s chest':n>=3?'Games · new puzzles in '+clock(resetIn()/1000):capped?'Games · Daily Puzzles':'Games · earn Star Points with Daily Puzzles')}
+    sendState();
   }
   function spInfo(){
-    sheet(`<h3>How puzzle Star Points work</h3><p class="sub" style="margin-top:4px">Free to play. Single puzzles don't pay: solve all ${CFG.puzzlesPerDay} in one day to draw your reward.</p>
+    sheet(`<h3>How puzzle Star Points work</h3><p class="sub" style="margin-top:4px">Free to play. Single puzzles don't pay: solve all ${CFG.puzzlesPerDay} in one day to unlock a chest, then open it for your reward.</p>
       <div class="sh-rows wl-rows">${CFG.dailyRewardTable.map(x=>`<div><span>${x.label}<small>${Math.round(x.probability*100)}% of days</small></span><b>${spTxt(x.points)}</b></div>`).join('')}
-        <div><span>${CFG.streakLengthDays}-day streak<small>all ${CFG.puzzlesPerDay} solved, ${CFG.streakLengthDays} days in a row</small></span><b>${spTxt(CFG.streakBonusPoints)}</b></div>
+        <div><span>Streak chest<small>open a chest ${CFG.streakLengthDays} days in a row</small></span><b>Surprise</b></div>
         <div><span>Monthly limit<small>across every number on your NIC</small></span><b>${CFG.monthlyCapPerNic} points</b></div></div>
       <p class="sub wl-note">Days run midnight to midnight, Sri Lanka time. Points go into your normal Dialog Star Points balance, and ${CFG.starPointsMinimumBalance} points always stay in your account.</p>`,[['Got it']]);
   }
   document.addEventListener('click',e=>{if(e.target.closest('[data-spinfo]'))spInfo()});
-  function tickPz(){if(puzzleDay()!==pzDay){pzDay=puzzleDay();renderPz()}const t=$('#pzTimer');if(t)t.textContent=clock(resetIn()/1000)}
+  function tickPz(){if(puzzleDay()!==pzDay){pzDay=puzzleDay();renderPz()}const c=clock(resetIn()/1000);['#pzTimer','#hGamesT'].forEach(k=>{const t=$(k);if(t)t.textContent=c})}
   let pzDay=puzzleDay();
-  function loadPlay(){renderPz();if(playLoaded)return;playLoaded=true;lsSet('dp:lang',LANG);const th=document.documentElement.dataset.theme;frame.src='puzzles/index.html?skin=dialog'+(th?'&theme='+th:'')}
+  function loadPlay(){renderPz();if(playLoaded)return;playLoaded=true;lsSet('dp:lang',LANG);const th=document.documentElement.dataset.theme;frame.src=playSrc()}
+  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=7'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
+  function reloadPlay(){if(playLoaded)frame.src=playSrc()} // bump v= when the puzzle files change
   addEventListener('message',e=>{
     if(!frame.contentWindow||e.source!==frame.contentWindow)return;
     let m;try{m=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
     if(!m||m.source!=='daily-puzzles')return;
     const p=m.payload||{};
     if(m.event==='puzzle_complete'){
-      const name=PLAY_NAMES[p.game]||'Puzzle',n=solvedToday();
-      if(n<CFG.puzzlesPerDay)toast(p.result&&p.result.won?`🧩 ${name} solved · ${n} of 3 — finish today to earn Star Points`:`${name} done. Solve all 3 yourself to earn Star Points`);
-      renderPz();settleDay(p.day!=null?p.day:puzzleDay());
+      const name=(S.sponsor?{rush:'Nacho Rush',mines:'Cookie Hunt',olinda:'ChocoDrop Sweep'}:PLAY_NAMES)[p.game]||'Puzzle',n=solvedToday(),st=spState().state;
+      toast(st==='ready'?'🎁 All 3 solved · your chest is unlocked':n<CFG.puzzlesPerDay?(p.result&&p.result.won?`🧩 ${name} solved · ${n} of 3 to unlock today's chest`:`${name} done. Solve all 3 yourself to unlock the chest`):`${name} done. Solve all 3 yourself to unlock the chest`);
+      renderPz();
     }
+    if(m.event==='open_chest')openChest();
+    if(m.event==='sp_info')spInfo();
+    if(m.event==='hub_ready')sendState();
   });
   // keep the game's language in step with the app's switch
   $('#lang').onclick=()=>{const L=['en','si','ta'],l=L[(L.indexOf(LANG)+1)%3];setLang(l);lsSet('dp:lang',l);
@@ -1861,6 +2114,8 @@ h2{font-weight:600;letter-spacing:0}
     b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     if(b.dataset.pz){S.pzOverride=b.dataset.pz==='live'?null:+b.dataset.pz;renderPz()}
     if(b.dataset.sp)pvPoints(b.dataset.sp);
+    if(b.dataset.ph){S.has5G=b.dataset.ph==='5g';if(!S.has5G){S.act={};setNet(false)}$('#no5gNote').hidden=S.has5G;renderAll();renderNotes();toast(S.has5G?'📱 Now on a 5G phone':'📵 Now on a 4G-only phone')}
+    if(b.dataset.ps){S.sponsor=b.dataset.ps==='sponsored';reloadPlay();toast(S.sponsor?'🛍️ Sponsored puzzles on':'Classic puzzles on')}
     if(b.dataset.sd)pvDraw(b.dataset.sd);
   };
 
@@ -1873,11 +2128,11 @@ h2{font-weight:600;letter-spacing:0}
     setBal(k==='low'?74:SP_BASE+L.filter(e=>!e.seed).reduce((a,e)=>a+e.points,0));renderPz();
   }
   function pvDraw(k){
-    if(k==='streak'){lsJset(SKEY,{count:CFG.streakLengthDays-1,last:puzzleDay()-1});S.forceTier=null;toast(`🔥 Streak set to day ${CFG.streakLengthDays-1}: solve today's 3 for the +${CFG.streakBonusPoints} bonus`)}
+    if(k==='streak'){lsJset(SKEY,{count:CFG.streakLengthDays-1,last:puzzleDay()-1});S.forceTier=null;toast(`🔥 Streak set to day ${CFG.streakLengthDays-1}: open today's chest to reach the streak chest`)}
     else S.forceTier=k==='random'?null:k;
     renderPz();
   }
-  setBal(S.bal,false); renderAll(); renderPz(); settleDay(puzzleDay(),true);
+  setBal(S.bal,false); renderAll(); renderNotes(); settleDay(puzzleDay()-1,true); renderPz(); // a chest left unopened yesterday pays out quietly
 })();
 </script>
 </body>

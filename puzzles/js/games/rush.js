@@ -6,8 +6,20 @@
 
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 
+  /** Sponsored: a crimped snack pack lying on its side, drawn in the same (len*100 x 100) box. */
+  function packSVG(v, day) {
+    var S = DP.SPONSOR.rush, L = v.len * 100, h = hash(v.id + day), hero = v.id === 'A';
+    var p = hero ? S.hero : S.packs[h % S.packs.length];
+    var inner0 = DP.ART.packSide(L, p, hero, S.brand);
+    var inner = inner0;
+    var vb = v.horiz ? '0 0 ' + L + ' 100' : '0 0 100 ' + L;
+    var g = v.horiz ? inner : '<g transform="translate(100 0) rotate(90)">' + inner + '</g>';
+    return '<svg viewBox="' + vb + '" preserveAspectRatio="none" aria-hidden="true">' + g + '</svg>';
+  }
+
   /** Top-down vehicle drawn facing right in a (len*100 x 100) box. */
   function vehicleSVG(v, day) {
+    if (DP.sponsor) return packSVG(v, day);
     var L = v.len * 100, h = hash(v.id + day), inner;
     if (v.id === 'A') {
       inner = '<rect x="28" y="4" width="22" height="14" rx="4" fill="#222"/><rect x="28" y="82" width="22" height="14" rx="4" fill="#222"/>' +
@@ -54,7 +66,7 @@
     var board = root.querySelector('.rush-board'), movesEl = root.querySelector('[data-moves]'), timeEl = root.querySelector('[data-time]');
     for (var i = 0; i < 36; i++) board.insertAdjacentHTML('beforeend', '<div class="cell" style="--r:' + Math.floor(i / N) + ';--c:' + (i % N) + '"></div>');
     puz.walls.forEach(function (w) {
-      board.insertAdjacentHTML('beforeend', '<div class="obstacle" style="--r:' + Math.floor(w / N) + ';--c:' + (w % N) + '" title="Cow">🐄</div>');
+      board.insertAdjacentHTML('beforeend', '<div class="obstacle" style="--r:' + Math.floor(w / N) + ';--c:' + (w % N) + '" title="' + (DP.sponsor ? 'Dip' : 'Cow') + '">' + (DP.sponsor ? '🧀' : '🐄') + '</div>');
     });
     var els = puz.vehicles.map(function (v, i) {
       var el = DP.h('<div class="veh' + (v.id === 'A' ? ' hero' : '') + '" data-i="' + i + '">' + vehicleSVG(v, ctx.day) + '</div>');
@@ -129,9 +141,7 @@
     render();
     if (done) {
       els[0].classList.add('gone');
-      var sb = DP.h('<button class="btn primary wide">' + t('share') + '</button>');
-      sb.onclick = function () { DP.resultModal('rush', ctx.day, summary(done)); };
-      root.appendChild(sb);
+      setTimeout(function () { DP.resultModal('rush', ctx.day, summary(done)); }, 0);
     }
     return { destroy: function () { if (!finished) persist(); timer.stop(); } };
   }

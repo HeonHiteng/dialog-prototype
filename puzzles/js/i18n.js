@@ -102,7 +102,7 @@
   DP.LANGS = { en: 'EN', si: 'සිං', ta: 'தமி' };
   DP.lang = (function () { try { return localStorage.getItem('dp:lang') || 'en'; } catch (e) { return 'en'; } })();
   DP.t = function (k, vars) {
-    var v = (S[DP.lang] && S[DP.lang][k]) || S.en[k] || k;
+    var v = (DP.over && DP.over[k]) || (S[DP.lang] && S[DP.lang][k]) || S.en[k] || k; // DP.over: sponsored names (sponsor.js)
     if (vars && typeof v === 'string') v = v.replace(/\{(\w+)\}/g, function (_, x) { return vars[x]; });
     return v;
   };
