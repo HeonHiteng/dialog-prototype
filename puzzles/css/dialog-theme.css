@@ -92,3 +92,7 @@ html.dialog .lb-row.you { background: var(--accent-soft); }
 html.dialog .lb-tabs a { border-color: var(--line); }
 html.dialog .lb-tabs a.on { background: var(--accent); border-color: var(--accent); }
 html.dialog .lb-card .card-art { background: var(--gold-soft); }
+
+/* inside MyDialog the host app pays puzzle rewards in Dialog Star Points and shows the streak itself,
+   so the mini-app's own streak/reward card is hidden to avoid two different counters */
+html.dialog .reward { display: none; }
