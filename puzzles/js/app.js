@@ -46,6 +46,7 @@
     if (res.won) { s.won++; s.streak = s.last === d - 1 ? s.streak + 1 : 1; } else s.streak = 0;
     s.best = Math.max(s.best, s.streak); s.last = d;
     DP.store.set('stats:' + game, s);
+    DP.fresh = game;
     DP.bridge.emit('puzzle_complete', { game: game, day: d, puzzle: d + 1, result: res, streak: s.streak });
     var m = DP.metaStreak();
     if (DP.GAME_IDS.every(function (g) { return DP.result(g, d); })) {
@@ -126,6 +127,7 @@
     var sec = DP.h(DP.resultView(game, d, o));
     main.insertAdjacentElement('afterend', sec);
     DP.paintHost(); DP.askHost();
+    if (DP.fresh === game) { DP.fresh = null; DP.chestPop(); }
     window.scrollTo(0, 0);
     sec.addEventListener('click', function (e) {
       var a = e.target.closest('[data-act]'), boop = e.target.closest('[data-boop]');
@@ -178,18 +180,19 @@
   DP.chestSVG = CHEST;
   // Today's progress comes from this app's own results, so the bar can never lag behind a solve.
   // The host only adds what it owns: whether the chest was opened, the streak and the monthly cap.
+  // the chest unlocks after any 2 of the day's 3 puzzles are finished
+  var GOAL = 2; DP.CHEST_AT = GOAL;
+  var pct = function (n) { return Math.min(100, n / GOAL * 100); };
   function today() {
-    var d = DP.today(), res = DP.GAME_IDS.map(function (g) { return DP.result(g, d); });
-    var n = res.filter(Boolean).length, h = DP.host || {};
-    var state = h.state === 'open' ? 'open' : n < 3 ? 'locked' : res.every(function (r) { return r && r.won; }) ? 'ready' : 'missed';
-    return { n: n, state: state };
+    var d = DP.today(), n = DP.GAME_IDS.filter(function (g) { return DP.result(g, d); }).length, h = DP.host || {};
+    return { n: n, state: h.state === 'open' ? 'open' : n < GOAL ? 'locked' : 'ready' };
   }
   // the bar is drawn where it was last seen, then grows to the new value
-  function bar(n) { return '<div class="sps-bar"><i data-bar="' + n + '" style="width:' + Math.min(100, (DP.barShown == null ? n : DP.barShown) / 3 * 100) + '%"></i></div>'; }
+  function bar(n) { return '<div class="sps-bar"><i data-bar="' + n + '" style="width:' + pct(DP.barShown == null ? n : DP.barShown) + '%"></i></div>'; }
   function growBars(n) {
     setTimeout(function () {
       document.querySelectorAll('[data-bar]').forEach(function (i) {
-        var was = i.style.width; i.style.width = Math.min(100, n / 3 * 100) + '%';
+        var was = i.style.width; i.style.width = pct(n) + '%';
         if (was !== i.style.width) { i.classList.remove('grow'); void i.offsetWidth; i.classList.add('grow'); }
       });
       DP.barShown = n;
@@ -197,8 +200,8 @@
   }
   function stripHTML(t) {
     var h = DP.host; if (!h) return '';
-    var lab = { locked: t.n ? t.n + '/3 solved · ' + (3 - t.n) + ' more to unlock today’s chest' : '0/3 puzzles · unlock today’s chest', ready: 'Chest unlocked · tap to open',
-      open: h.pts ? 'Chest opened · +' + h.pts + ' Star Point' + (h.pts === 1 ? '' : 's') : 'Chest opened', missed: 'Solve all 3 yourself to unlock the chest' }[t.state];
+    var lab = { locked: t.n + '/' + GOAL + ' puzzles · ' + (GOAL - t.n) + ' more to unlock today’s chest', ready: 'Chest unlocked · tap to open',
+      open: h.pts ? 'Chest opened · +' + h.pts + ' Star Point' + (h.pts === 1 ? '' : 's') : 'Chest opened' }[t.state];
     var days = h.days.map(function (x, i) {
       if (i === 6) return '<span class="sps-day ms' + (x.on ? ' on' : '') + '" title="Streak chest">' + CHEST + '</span>';
       return '<span class="sps-day' + (x.on ? ' on' : '') + (x.today ? ' today' : '') + '">' + x.l + '</span>';
@@ -211,9 +214,8 @@
   // results screen: the same bar, so you see this solve move you towards the chest
   DP.chestCta = function (t) {
     t = t || today(); if (!DP.host) return '';
-    if (t.state === 'ready') return '<button class="res-chest ready" data-openchest>' + CHEST + '<span><b>All 3 solved!</b>' + bar(t.n) + '<small>Tap to open today’s chest</small></span></button>';
-    if (t.state === 'locked') return '<div class="res-chest">' + CHEST + '<span><b>' + t.n + ' of 3 solved</b>' + bar(t.n) + '<small>' + (3 - t.n) + ' more to unlock today’s chest</small></span></div>';
-    if (t.state === 'missed') return '<div class="res-chest">' + CHEST + '<span><b>All 3 done</b>' + bar(t.n) + '<small>Solve all 3 yourself to unlock the chest</small></span></div>';
+    if (t.state === 'ready') return '<button class="res-chest ready" data-openchest>' + CHEST + '<span><b>Chest unlocked!</b>' + bar(t.n) + '<small>Tap to open today’s chest</small></span></button>';
+    if (t.state === 'locked') return '<div class="res-chest">' + CHEST + '<span><b>' + t.n + ' of ' + GOAL + ' puzzles</b>' + bar(t.n) + '<small>' + (GOAL - t.n) + ' more to unlock today’s chest</small></span></div>';
     return '';
   };
   DP.paintHost = function () {
@@ -221,6 +223,22 @@
     if (el) { el.innerHTML = stripHTML(t); el.hidden = !DP.host; }
     document.querySelectorAll('[data-chestcta]').forEach(function (c) { c.innerHTML = DP.chestCta(t); });
     growBars(t.n);
+  };
+  /** Right after a puzzle: a card drops in, the bar fills to the new count, and when it's full the chest opens. */
+  DP.chestPop = function () {
+    var t = today(); if (!DP.host || t.state === 'open') return;
+    var from = Math.min(GOAL, t.n - 1), full = t.n >= GOAL;
+    var lab = function (n) { return n >= GOAL ? 'Chest unlocked!' : n + '/' + GOAL + ' puzzles · ' + (GOAL - n) + ' more to unlock'; };
+    var el = DP.h('<div class="cpop" role="status"><div class="cpop-in"><span class="cpop-t">Daily chest</span><div class="cpop-row"><div class="sps-bar"><i style="width:' + pct(from) + '%"></i></div>' +
+      '<span class="cpop-chest">' + CHEST + '</span></div><span class="cpop-l">' + lab(from) + '</span></div></div>');
+    document.body.appendChild(el);
+    var i = el.querySelector('i'), l = el.querySelector('.cpop-l'), c = el.querySelector('.cpop-chest');
+    setTimeout(function () { el.classList.add('show'); }, 30);
+    setTimeout(function () { i.style.width = pct(t.n) + '%'; i.classList.add('grow'); l.textContent = lab(t.n); }, 550);
+    if (full) {
+      setTimeout(function () { c.classList.add('ready'); }, 1250);
+      setTimeout(function () { DP.bridge.emit('open_chest', { day: DP.today(), auto: true }); el.classList.remove('show'); setTimeout(function () { el.remove(); }, 300); }, 2300);
+    } else setTimeout(function () { el.classList.remove('show'); setTimeout(function () { el.remove(); }, 300); }, 2900);
   };
   // ask MyDialog for the latest chest / streak state
   DP.askHost = function () { DP.bridge.emit('hub_ready', {}); };

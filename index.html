@@ -899,7 +899,7 @@ h2{font-weight:600;letter-spacing:0}
 .cf-prog{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:26px}
 .cf-bar{flex:1;height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
 .cf-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#fbb823,#f37021);animation:cfFill 1s ease-out}
-@keyframes cfFill{from{width:66%}}
+@keyframes cfFill{from{width:50%}}
 .cf-prog span{font-size:12px;font-weight:700;opacity:.85}
 .cf-wrap{position:relative;width:160px;height:146px;margin-top:40px}
 .cf-chest{width:160px;height:146px;border:0;background:none;padding:0;cursor:pointer}
@@ -1061,10 +1061,10 @@ h2{font-weight:600;letter-spacing:0}
     <div class="chestfx" id="chestfx" hidden role="dialog" aria-modal="true" aria-label="Daily Puzzles chest">
       <div class="confetti" id="cfConfetti"></div>
       <div class="cf-stage" id="cfStage1">
-        <div class="cf-prog"><div class="cf-bar"><i></i></div><span>3/3</span></div>
+        <div class="cf-prog"><div class="cf-bar"><i></i></div><span>2/2</span></div>
         <div class="cf-wrap"><button class="cf-chest" id="cfChest" aria-label="Open the chest"><svg class="chest" viewBox="0 0 48 44" aria-hidden="true"><ellipse cx="24" cy="41" rx="18" ry="2.5" fill="rgba(0,0,0,.18)"/><rect x="5" y="19" width="38" height="21" rx="3" fill="#7a1268"/><rect x="5" y="25" width="38" height="3" fill="#5c0d4f" opacity=".5"/><rect x="21" y="19" width="6" height="21" fill="#fbb823"/><g class="lid"><path d="M5 20 Q5 7 24 7 Q43 7 43 20Z" fill="#a3247f"/><rect x="5" y="17" width="38" height="4" fill="#fbb823"/><rect x="21" y="7.5" width="6" height="12" fill="#fbb823"/></g><rect x="19.5" y="20" width="9" height="9" rx="2" fill="#fff6d6" stroke="#c98a00" stroke-width="1.2"/><circle cx="24" cy="24" r="1.4" fill="#c98a00"/></svg></button>
           <div class="cf-star" id="cfStar"><span class="coin"></span><b id="cfPts">+1</b></div></div>
-        <h2 id="cfTitle">All 3 solved!</h2>
+        <h2 id="cfTitle">Chest unlocked!</h2>
         <p id="cfSub">Tap the chest to open it</p>
         <button class="btn" id="cfNext" hidden>Continue</button>
       </div>
@@ -1073,7 +1073,7 @@ h2{font-weight:600;letter-spacing:0}
         <div class="cf-days" id="cfDays"></div>
         <div class="cf-star cf-bonus" id="cfBonus"><span class="coin"></span><b id="cfBPts">+5</b></div>
         <h2 id="cfSTitle">1 day streak!</h2>
-        <p id="cfSSub">Solve all 3 tomorrow to keep it going</p>
+        <p id="cfSSub">Play 2 puzzles tomorrow to keep it going</p>
         <div class="cf-note" id="cfNote" hidden></div>
         <button class="btn" id="cfDone">Continue</button>
         <button class="btn ghost" id="cfSpend" hidden>Spend Star Points on a 5G booster</button>
@@ -1326,6 +1326,7 @@ h2{font-weight:600;letter-spacing:0}
   // Puzzle reward economics: puzzle-star-points-economics.md. Editable constants, not hard-coded.
   const CFG={
     puzzlesPerDay:3,
+    chestAfter:2,             // the daily chest unlocks after this many finished puzzles
     pointsPerIndividualPuzzle:0,
     dailyRewardTable:[
       {label:'Standard',points:1,probability:0.85},
@@ -1341,7 +1342,7 @@ h2{font-weight:600;letter-spacing:0}
     effectiveCostRatio:0.40,  // placeholder until Dialog shares the real figure
     earnPerLkr:100,           // 1 point per Rs 100 spent
     partnerMinLkr:100,        // partner merchants earn only on payments above Rs 100
-    flagSetUnderSeconds:45    // anti-abuse: all 3 solved faster than this gets flagged for review
+    flagSetUnderSeconds:45    // anti-abuse: a day's puzzles finished faster than this gets flagged for review
   };
   const P_SUM=CFG.dailyRewardTable.reduce((t,x)=>t+x.probability,0);
   if(Math.abs(P_SUM-1)>1e-9)console.error(`Star Points config: dailyRewardTable probabilities sum to ${P_SUM}, not 1.0`);
@@ -1383,7 +1384,7 @@ h2{font-weight:600;letter-spacing:0}
         <div><span>Reloads and bills<small>1 point per Rs ${CFG.earnPerLkr}</small></span><b>1%</b></div>
         <div><span>5G boosters bought with cash<small>added to your bill · 1 point per Rs ${CFG.earnPerLkr}</small></span><b>1%</b></div>
         <div><span>Dialog Pay at shops<small>on payments over Rs ${CFG.partnerMinLkr}</small></span><b>1%</b></div>
-        <div><span>Daily Puzzles in Games<small>solve all 3 · up to ${cap} a month</small></span><b>1–10</b></div>
+        <div><span>Daily Puzzles in Games<small>finish 2 a day · up to ${cap} a month</small></span><b>1–10</b></div>
       </div>
       <div class="wl-h">Recent activity</div>
       <div class="sh-rows wl-rows">${S.ledger.slice(0,5).map(([l,a])=>`<div><span>${l}</span><b class="${a>0?'plus':'minus'}">${a>0?'+':'−'}${fmt(Math.abs(a))}</b></div>`).join('')}</div>`,
@@ -1882,7 +1883,7 @@ h2{font-weight:600;letter-spacing:0}
   sp.addEventListener('click',e=>{e.stopPropagation();hideSplash()});
 
   // ---- Games mini program: Daily Puzzles, rewards paid in Dialog Star Points
-  // No points for single puzzles. Solving all 3 in a day draws 1 / 3 / 10 points (85 / 12 / 3%, worth 1.51 on average),
+  // No points for single puzzles. Finishing 2 in a day unlocks a chest that draws 1 / 3 / 10 points (85 / 12 / 3%, worth 1.51 on average),
   // a 7-day streak adds +5, and puzzles pay at most 40 points per calendar month per NIC.
   const PLAY_NAMES={rush:'Tuk-Tuk Rush',mines:'Pothole Patrol',olinda:'Olinda'},GAME_IDS=['rush','mines','olinda'];
   const frame=$('#playFrame');let playLoaded=false;
@@ -1937,11 +1938,10 @@ h2{font-weight:600;letter-spacing:0}
   }
   const capLine=m=>m>=CFG.monthlyCapPerNic?'Monthly Star Points limit reached — resets on the 1st':`You've earned ${m} of ${CFG.monthlyCapPerNic} puzzle Star Points this month`;
 
-  // pay out once all 3 of a day's puzzles are solved
+  // pay out once 2 of the day's puzzles are finished (and the chest is opened)
   function settleDay(d,quiet){
-    const all=GAME_IDS.map(g=>resOf(g,d));
-    if(all.some(r=>!r)||ledger().some(e=>e.entryId===dailyId(d)))return;
-    if(!all.every(r=>r.won)){if(!quiet)setTimeout(()=>toast('All 3 done. Solve each puzzle yourself to earn Star Points.'),1200);return}
+    const all=GAME_IDS.map(g=>resOf(g,d)).filter(Boolean);
+    if(all.length<CFG.chestAfter||ledger().some(e=>e.entryId===dailyId(d)))return;
     const ms=all.reduce((t,r)=>t+(r.ms||0),0),tier=drawTier();
     const daily=writeEntry(entry('daily',d,tier.points,tier.label,{setMs:ms,flagged:ms<CFG.flagSetUnderSeconds*1000}));
     let s=streakNow(),bonus=null;
@@ -1957,16 +1957,16 @@ h2{font-weight:600;letter-spacing:0}
   }
   // ---- daily chest (Duolingo style): opening it pays today's draw and adds a day to the streak
   const wdOf=d=>new Date(Date.UTC(2026,0,1)+d*DAY).getUTCDay(),WL='SMTWTFS';
-  function openChest(){
+  function openChest(auto){
     const t=puzzleDay();if(ledger().some(e=>e.entryId===dailyId(t)))return;
-    const r=settleDay(t);if(r)showChest(r);
+    const r=settleDay(t);if(r)showChest(r,auto);
   }
   function cfConfetti(){const c=$('#cfConfetti');c.innerHTML='';const cols=['#fbb823','#f37021','#e1195b','#ffffff','#2a8fe0'];
     for(let i=0;i<60;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*.4)+'s';c.appendChild(p)}}
-  function showChest(r){
+  function showChest(r,auto){
     const fx=$('#chestfx'),pts=r.daily?r.daily.points:0,lab=r.tier.label,chest=$('#cfChest');
     fx.hidden=false;$('#cfStage1').hidden=false;$('#cfStage2').hidden=true;$('#cfConfetti').innerHTML='';
-    $('#cfTitle').textContent='All 3 solved!';$('#cfSub').textContent='Tap the chest to open it';
+    $('#cfTitle').textContent='Chest unlocked!';$('#cfSub').textContent=auto?'Opening your chest…':'Tap the chest to open it';
     $('#cfStar').className='cf-star';$('#cfPts').textContent='+'+pts;$('#cfNext').hidden=true;
     chest.className='cf-chest ready';chest.disabled=false;
     chest.onclick=()=>{
@@ -1980,6 +1980,7 @@ h2{font-weight:600;letter-spacing:0}
       },600);
     };
     $('#cfNext').onclick=()=>streakStage(r);
+    if(auto)setTimeout(()=>{if(!chest.disabled)chest.onclick()},900); // straight from the bar filling: the lid flies open by itself
   }
   function streakStage(r){
     $('#cfStage1').hidden=true;$('#cfStage2').hidden=false;$('#cfConfetti').innerHTML='';
@@ -1995,7 +1996,7 @@ h2{font-weight:600;letter-spacing:0}
       const today=$('#cfDays').children[c-1];today.classList.add('on','fill');
       $('#cfN').textContent=c;$('#cfFlame').classList.remove('bump');$('#cfFlame').offsetWidth;$('#cfFlame').classList.add('bump');
       $('#cfSTitle').textContent=`${c} day streak!`;
-      $('#cfSSub').textContent=r.bonus?'The streak chest is open':c===N-1?'One more day to open the streak chest':'Solve all 3 tomorrow to keep it going';
+      $('#cfSSub').textContent=r.bonus?'The streak chest is open':c===N-1?'One more day to open the streak chest':'Play 2 puzzles tomorrow to keep it going';
       if(r.bonus){
         today.classList.add('open');
         const bp=r.bonus.points;
@@ -2013,25 +2014,26 @@ h2{font-weight:600;letter-spacing:0}
   // what the puzzles draw: today's progress, chest state and the streak window
   function spState(){
     const t=puzzleDay(),n=solvedToday(),all=GAME_IDS.map(g=>resOf(g,t)),opened=ledger().find(e=>e.entryId===dailyId(t));
-    const state=opened?'open':n<3?'locked':all.every(r=>r&&r.won)?'ready':'missed';
+    const state=opened?'open':n<CFG.chestAfter?'locked':'ready';
     const s=streakNow();let c=s.count;if(opened&&c===0&&s.last===t)c=CFG.streakLengthDays; // streak chest opened today
     const start=opened?t-(c-1):t-c;
     return {n,state,pts:opened?opened.points:0,count:c,capped:monthPts(monthOf(t))>=CFG.monthlyCapPerNic,
       days:Array.from({length:CFG.streakLengthDays},(_,i)=>({l:WL[wdOf(start+i)],on:i<c,today:start+i===t}))};
   }
   function sendState(){if(!playLoaded||!frame.contentWindow)return;try{frame.contentWindow.postMessage(JSON.stringify({source:'mydialog',event:'sp_state',payload:spState()}),'*')}catch(_){}}
-  // MyDialog Games tile: "Earn points" → "Open chest" once all 3 are solved → countdown after it's opened
+  // MyDialog Games tile: "Earn points" → "Open chest" once 2 are finished → countdown after it's opened
   function renderPz(){
     const t=puzzleDay(),n=S.pzOverride!=null?S.pzOverride:solvedToday(),st=spState().state;
     const bd=$('#hGamesBadge');
     if(bd){const capped=monthPts(monthOf(t))>=CFG.monthlyCapPerNic,ready=S.pzOverride==null&&st==='ready';bd.hidden=false;
-      bd.className='h-earn'+(ready?'':n>=3?' wait':capped?' calm':'');
-      bd.innerHTML=ready?'<i>🎁</i>Open chest':n>=3?`<i>⏱</i><span id="hGamesT">${clock(resetIn()/1000)}</span>`:capped?'Play daily':'<i>✦</i>Earn points';
-      $('#hGames').setAttribute('aria-label',ready?'Games · open today’s chest':n>=3?'Games · new puzzles in '+clock(resetIn()/1000):capped?'Games · Daily Puzzles':'Games · earn Star Points with Daily Puzzles')}
+      const done=n>=3||(S.pzOverride==null&&st==='open');
+      bd.className='h-earn'+(ready?'':done?' wait':capped?' calm':'');
+      bd.innerHTML=ready?'<i>🎁</i>Open chest':done?`<i>⏱</i><span id="hGamesT">${clock(resetIn()/1000)}</span>`:capped?'Play daily':'<i>✦</i>Earn points';
+      $('#hGames').setAttribute('aria-label',ready?'Games · open today’s chest':done?'Games · new puzzles in '+clock(resetIn()/1000):capped?'Games · Daily Puzzles':'Games · earn Star Points with Daily Puzzles')}
     sendState();
   }
   function spInfo(){
-    sheet(`<h3>How puzzle Star Points work</h3><p class="sub" style="margin-top:4px">Free to play. Single puzzles don't pay: solve all ${CFG.puzzlesPerDay} in one day to unlock a chest, then open it for your reward.</p>
+    sheet(`<h3>How puzzle Star Points work</h3><p class="sub" style="margin-top:4px">Free to play. Finish any ${CFG.chestAfter} of the day's ${CFG.puzzlesPerDay} puzzles to unlock a chest, then open it for your reward.</p>
       <div class="sh-rows wl-rows">${CFG.dailyRewardTable.map(x=>`<div><span>${x.label}<small>${Math.round(x.probability*100)}% of days</small></span><b>${spTxt(x.points)}</b></div>`).join('')}
         <div><span>Streak chest<small>open a chest ${CFG.streakLengthDays} days in a row</small></span><b>Surprise</b></div>
         <div><span>Monthly limit<small>across every number on your NIC</small></span><b>${CFG.monthlyCapPerNic} points</b></div></div>
@@ -2041,7 +2043,7 @@ h2{font-weight:600;letter-spacing:0}
   function tickPz(){if(puzzleDay()!==pzDay){pzDay=puzzleDay();renderPz()}const c=clock(resetIn()/1000);['#pzTimer','#hGamesT'].forEach(k=>{const t=$(k);if(t)t.textContent=c})}
   let pzDay=puzzleDay();
   function loadPlay(){renderPz();if(playLoaded)return;playLoaded=true;lsSet('dp:lang',LANG);const th=document.documentElement.dataset.theme;frame.src=playSrc()}
-  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=7'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
+  function playSrc(){const th=document.documentElement.dataset.theme;return 'puzzles/index.html?skin=dialog&v=8'+(S.sponsor?'&sponsor=1':'')+(th?'&theme='+th:'')}
   function reloadPlay(){if(playLoaded)frame.src=playSrc()} // bump v= when the puzzle files change
   addEventListener('message',e=>{
     if(!frame.contentWindow||e.source!==frame.contentWindow)return;
@@ -2050,10 +2052,10 @@ h2{font-weight:600;letter-spacing:0}
     const p=m.payload||{};
     if(m.event==='puzzle_complete'){
       const name=(S.sponsor?{rush:'Nacho Rush',mines:'Cookie Hunt',olinda:'ChocoDrop Sweep'}:PLAY_NAMES)[p.game]||'Puzzle',n=solvedToday(),st=spState().state;
-      toast(st==='ready'?'🎁 All 3 solved · your chest is unlocked':n<CFG.puzzlesPerDay?(p.result&&p.result.won?`🧩 ${name} solved · ${n} of 3 to unlock today's chest`:`${name} done. Solve all 3 yourself to unlock the chest`):`${name} done. Solve all 3 yourself to unlock the chest`);
+      if(st==='open')toast(`🧩 ${name} done`); // otherwise the puzzles show the chest bar filling up
       renderPz();
     }
-    if(m.event==='open_chest')openChest();
+    if(m.event==='open_chest')openChest(!!p.auto);
     if(m.event==='sp_info')spInfo();
     if(m.event==='hub_ready')sendState();
   });
